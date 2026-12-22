@@ -120,7 +120,7 @@ function GoalCarne({ goal }: { goal: GoalView }) {
 function GoalCard({ goal, onEdit, onDelete }: { goal: GoalView; onEdit: () => void; onDelete: () => void }) {
   const progress = goal.progress;
   return (
-    <article className="flex flex-col gap-2 border-t-2 border-foreground pt-3" aria-label={`Meta ${goal.name}`}>
+    <article className="flex flex-col gap-2 border-t border-border/70 pt-3" aria-label={`Meta ${goal.name}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -170,7 +170,7 @@ function GoalCard({ goal, onEdit, onDelete }: { goal: GoalView; onEdit: () => vo
 
 function EmergencySuggestion({ data, onCreate }: { data: GoalsResponse['emergency']; onCreate: () => void }) {
   return (
-    <section aria-labelledby="emergency-heading" className="border border-primary/30 bg-primary/5 p-4 sm:p-5">
+    <section aria-labelledby="emergency-heading" className="rounded-2xl border border-primary/30 bg-primary/5 p-4 sm:p-5">
       <div className="flex items-start gap-3">
         <PiggyBank className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         <div className="min-w-0">
@@ -300,7 +300,7 @@ export function GoalsScreen() {
             if (event.target === event.currentTarget) setDialog(null);
           }}
         >
-          <div className="max-h-[90vh] w-full overflow-y-auto border border-border bg-background p-4 shadow-lg sm:max-w-lg sm:p-6" role="dialog" aria-modal="true" aria-labelledby="goal-dialog-title">
+          <div className="max-h-[90vh] w-full overflow-y-auto rounded-3xl border border-border/70 bg-card shadow-float p-4 shadow-float sm:max-w-lg sm:p-6" role="dialog" aria-modal="true" aria-labelledby="goal-dialog-title">
             <div className="mb-5 flex items-start justify-between gap-4">
               <h2 id="goal-dialog-title" className="text-lg font-semibold">{dialog.goal ? 'Editar meta' : 'Nova meta'}</h2>
               <Button variant="ghost" size="sm" aria-label="Fechar" onClick={() => setDialog(null)}>Fechar</Button>

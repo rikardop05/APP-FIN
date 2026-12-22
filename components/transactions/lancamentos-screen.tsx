@@ -504,10 +504,10 @@ export function LancamentosScreen({ today, initial }: { today: string; initial: 
             </Button>
             {/* Celular: o resto das ações num menu que abre POR CIMA da tela (não empurra a lista). */}
             <details className="relative shrink-0 sm:hidden">
-              <summary className="sem-marcador inline-flex h-11 cursor-pointer list-none items-center justify-center border border-input bg-card px-4 text-sm font-medium hover:bg-secondary/60">
+              <summary className="rounded-2xl sem-marcador inline-flex h-11 cursor-pointer list-none items-center justify-center border border-input bg-card px-4 text-sm font-medium hover:bg-secondary/60">
                 Mais ações
               </summary>
-              <div className="absolute right-0 top-full z-30 mt-1 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-1 border border-border bg-card p-1 shadow-lg">
+              <div className="absolute right-0 top-full z-30 mt-1 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-2xl border border-border/70 bg-card shadow-card p-1 shadow-float">
                 {review !== null ? (
                   <Link href="/lancamentos/revisar" className="inline-flex min-h-11 items-center px-3 text-sm font-medium hover:bg-muted">
                     {review}
@@ -521,7 +521,7 @@ export function LancamentosScreen({ today, initial }: { today: string; initial: 
             {review !== null ? (
               <Link
                 href="/lancamentos/revisar"
-                className="hidden h-9 items-center justify-center border border-input bg-card px-4 text-sm font-medium hover:bg-secondary/60 sm:inline-flex"
+                className="rounded-2xl hidden h-9 items-center justify-center border border-input bg-card px-4 text-sm font-medium hover:bg-secondary/60 sm:inline-flex"
               >
                 {review}
               </Link>
@@ -563,7 +563,7 @@ export function LancamentosScreen({ today, initial }: { today: string; initial: 
 
       {/* Resumo do mês: três números do motor do Painel (`monthlyKpis`), sempre do mês inteiro. */}
       {summary !== null && monthName !== null ? (
-        <section aria-label={`Resumo de ${monthName}`} className="flex flex-col gap-1 border border-border bg-card px-3 py-2">
+        <section aria-label={`Resumo de ${monthName}`} className="flex flex-col gap-1 rounded-2xl border border-border/70 bg-card shadow-card px-3 py-2">
           <dl className="grid grid-cols-3 gap-x-3">
             <div className="flex min-w-0 flex-col">
               <dt className="text-xs text-muted-foreground">Receitas</dt>
@@ -584,9 +584,9 @@ export function LancamentosScreen({ today, initial }: { today: string; initial: 
         </section>
       ) : null}
 
-      {error ? <div role="alert" className="flex flex-col gap-3 border border-destructive/50 bg-destructive-soft px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"><span>{error}</span>{loadFailed ? <Button variant="outline" size="sm" onClick={() => void load(appliedFilters)}>Tentar novamente</Button> : null}</div> : null}
+      {error ? <div role="alert" className="flex flex-col gap-3 rounded-2xl border border-destructive/30 bg-destructive-soft px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"><span>{error}</span>{loadFailed ? <Button variant="outline" size="sm" onClick={() => void load(appliedFilters)}>Tentar novamente</Button> : null}</div> : null}
 
-      {notice ? <div role="status" className="flex items-center justify-between gap-3 border border-success/50 bg-success-soft px-4 py-3 text-sm text-success"><span>{notice}</span><Button variant="ghost" size="sm" onClick={() => setNotice(null)}>Fechar</Button></div> : null}
+      {notice ? <div role="status" className="rounded-2xl flex items-center justify-between gap-3 border border-success/50 bg-success-soft px-4 py-3 text-sm text-success"><span>{notice}</span><Button variant="ghost" size="sm" onClick={() => setNotice(null)}>Fechar</Button></div> : null}
 
       <TransactionFilters
         value={filters}
@@ -599,7 +599,7 @@ export function LancamentosScreen({ today, initial }: { today: string; initial: 
       />
 
       {selectedIds.length > 0 ? (
-        <div className="flex flex-col gap-3 border border-primary/30 bg-primary/5 p-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rounded-2xl flex flex-col gap-3 border border-primary/30 bg-primary/5 p-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium">{selectedIds.length} selecionado{selectedIds.length === 1 ? '' : 's'}</p>
           <Button size="sm" onClick={() => setDialog({ kind: 'batch' })}><Tags className="mr-2 h-4 w-4" aria-hidden="true" />Categorizar selecionados</Button>
         </div>
@@ -655,13 +655,13 @@ export function LancamentosScreen({ today, initial }: { today: string; initial: 
           atalhos={[
             {
               keys: (
-                <kbd className="num border border-border bg-card px-1">J</kbd>
+                <kbd className="num rounded-md border border-border/70 bg-secondary px-1.5 py-0.5">J</kbd>
               ),
               label: 'próxima linha',
             },
             {
               keys: (
-                <kbd className="num border border-border bg-card px-1">K</kbd>
+                <kbd className="num rounded-md border border-border/70 bg-secondary px-1.5 py-0.5">K</kbd>
               ),
               label: 'linha anterior',
             },

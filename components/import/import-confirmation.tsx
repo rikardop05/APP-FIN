@@ -728,8 +728,8 @@ export function ImportConfirmation({
                 <span className="hidden [@media(pointer:coarse)]:inline">Toque</span> no canhoto para selecionar linhas e editar em lote.
               </p>
               <p className="text-xs text-muted-foreground [@media(pointer:coarse)]:hidden">
-                <kbd className="num border border-border bg-card px-1">J</kbd> /{' '}
-                <kbd className="num border border-border bg-card px-1">K</kbd> pulam entre as linhas sinalizadas
+                <kbd className="num rounded-md border border-border/70 bg-secondary px-1.5 py-0.5">J</kbd> /{' '}
+                <kbd className="num rounded-md border border-border/70 bg-secondary px-1.5 py-0.5">K</kbd> pulam entre as linhas sinalizadas
               </p>
             </div>
             {selected.size > 0 || uncategorized.length > 0 ? (
@@ -787,7 +787,7 @@ export function ImportConfirmation({
           </div>
 
           {visibleDrafts.length === 0 ? (
-            <p className="border border-dashed border-input px-3 py-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-dashed border-input px-3 py-6 text-center text-sm text-muted-foreground">
               Nenhuma linha precisa de atenção. Desmarque o filtro para ver o lote inteiro.
             </p>
           ) : null}
@@ -903,7 +903,7 @@ export function ImportConfirmation({
                             </label>
                             <div className="flex flex-col gap-1 text-sm">
                               <span className="font-medium text-foreground">Competência</span>
-                              <span className="flex h-11 items-center border border-border bg-muted px-3 font-medium sm:h-9">
+                              <span className="flex h-11 items-center rounded-2xl border border-border/70 bg-muted px-3 font-medium sm:h-9">
                                 {competence === null ? '—' : competenceLong(competence)}
                               </span>
                             </div>
@@ -1090,8 +1090,8 @@ export function ImportConfirmation({
             <SeloLegend estados={['Incompleta', 'Baixa confiança', 'Duplicada', 'Pagamento', 'Informativa', 'Não categorizado']} />
             <ShortcutLegend
               atalhos={[
-                { keys: <kbd className="num border border-border bg-card px-1">J</kbd>, label: 'próxima linha sinalizada' },
-                { keys: <kbd className="num border border-border bg-card px-1">K</kbd>, label: 'linha sinalizada anterior' },
+                { keys: <kbd className="num rounded-md border border-border/70 bg-secondary px-1.5 py-0.5">J</kbd>, label: 'próxima linha sinalizada' },
+                { keys: <kbd className="num rounded-md border border-border/70 bg-secondary px-1.5 py-0.5">K</kbd>, label: 'linha sinalizada anterior' },
               ]}
             />
           </div>

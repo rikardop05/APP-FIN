@@ -4,7 +4,7 @@ export function ColorDot({ color }: { color: string | null }) {
   return (
     <span
       aria-hidden
-      className="inline-block h-3 w-3 shrink-0 rounded-full border border-border"
+      className="inline-block h-3 w-3 shrink-0 rounded-full border border-border/70"
       style={{ backgroundColor: color }}
     />
   );

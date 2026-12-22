@@ -46,7 +46,7 @@ export function DropZone({ file, disabled = false, queueSize = 1, onFiles }: Dro
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
       className={cn(
-        'flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-input bg-card px-4 py-6 text-center transition-colors focus-within:ring-2 focus-within:ring-ring',
+        'flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-input/70 bg-card/80 px-4 py-8 shadow-card text-center transition-colors focus-within:ring-2 focus-within:ring-ring',
         dragging && 'border-primary bg-secondary',
         disabled && 'cursor-not-allowed opacity-50',
       )}
@@ -62,7 +62,7 @@ export function DropZone({ file, disabled = false, queueSize = 1, onFiles }: Dro
             : 'Solte outro arquivo aqui para trocar.'
           : 'Pode escolher várias faturas de uma vez. Nada é enviado antes de você pedir a pré-visualização.'}
       </span>
-      <span className="mt-1 inline-flex h-11 items-center border border-input bg-background px-4 text-sm font-medium text-foreground sm:h-9">
+      <span className="mt-1 inline-flex h-11 items-center rounded-full border border-transparent bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm sm:h-10">
         {file ? 'Escolher outros arquivos' : 'Escolher os PDFs'}
       </span>
       <input

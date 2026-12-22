@@ -65,7 +65,7 @@ export function FeasibilityLine({
   if (surplus.averageMonthlyCents === null) return null;
   const view = feasibilityLine(scenario.feasibility, surplus);
   return (
-    <div className="flex flex-col gap-0.5 border border-border px-3 py-2 text-sm">
+    <div className="flex flex-col gap-0.5 rounded-2xl border border-border/70 px-3 py-2 text-sm">
       <span className="text-muted-foreground">Cabe na sua sobra?</span>
       <span className={`font-medium ${TONE_CLASS[view.tone]}`}>{view.answer}</span>
       <span className="text-xs text-muted-foreground">{view.detail}</span>

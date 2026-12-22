@@ -37,7 +37,7 @@ export function IncomeExpenseChart({ months, currentCompetence }: IncomeExpenseC
     return (
       <section
         aria-labelledby="dashboard-income-expense-heading"
-        className="border border-border bg-card p-4 sm:p-5"
+        className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
       >
         {header}
         <EmptyState
@@ -65,7 +65,7 @@ export function IncomeExpenseChart({ months, currentCompetence }: IncomeExpenseC
   return (
     <section
       aria-labelledby="dashboard-income-expense-heading"
-      className="border border-border bg-card p-4 sm:p-5"
+      className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
     >
       {header}
       <BarChart

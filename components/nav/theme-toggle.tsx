@@ -6,21 +6,18 @@ import { cn } from '@/lib/utils';
 import { themeCookie, THEME_COLOR, type Theme } from './theme';
 
 type ThemeToggleProps = {
-  /** `sidebar`: sobre a lombada (desktop). `panel`: dentro do painel "Mais" (celular). */
+  /** `sidebar`: sobre a navegação lateral (desktop). `panel`: dentro do painel "Mais" (celular). */
   variant: 'sidebar' | 'panel';
   /** Tema lido do cookie no servidor: o primeiro quadro já marca o certo. */
   initialTheme: Theme;
 };
 
 const OPTIONS: Array<{ theme: Theme; label: string; Icon: typeof Moon }> = [
-  { theme: 'dark', label: 'Escuro', Icon: Moon },
   { theme: 'light', label: 'Claro', Icon: Sun },
+  { theme: 'dark', label: 'Escuro', Icon: Moon },
 ];
 
-/**
- * Seletor de tema: Escuro (o padrão) ou Claro. A escolha vai para o cookie `theme`, que o servidor
- * lê no próximo carregamento (sem piscar), e vale já: o atributo do <html> muda na hora.
- */
+/** Seletor de tema: Claro (padrão) ou Escuro, em controle segmentado arredondado. */
 export function ThemeToggle({ variant, initialTheme }: ThemeToggleProps) {
   const [theme, setTheme] = useState<Theme>(initialTheme);
 
@@ -33,9 +30,9 @@ export function ThemeToggle({ variant, initialTheme }: ThemeToggleProps) {
   }
 
   return (
-    <div role="group" aria-label="Tema" className={cn('flex flex-col gap-1', variant === 'sidebar' && 'px-3 pb-2')}>
-      <span className={cn('text-xs', variant === 'sidebar' ? 'text-sidebar-muted' : 'text-muted-foreground')}>Tema</span>
-      <div className="grid grid-cols-2 gap-px">
+    <div role="group" aria-label="Tema" className={cn('flex flex-col gap-1', variant === 'sidebar' && 'px-2 pb-2')}>
+      <span className={cn('px-1 text-xs', variant === 'sidebar' ? 'text-sidebar-muted' : 'text-muted-foreground')}>Tema</span>
+      <div className={cn('grid grid-cols-2 gap-1 rounded-full p-1', variant === 'sidebar' ? 'bg-sidebar-foreground/10' : 'bg-secondary/80')}>
         {OPTIONS.map(({ theme: option, label, Icon }) => {
           const pressed = theme === option;
           return (
@@ -45,17 +42,17 @@ export function ThemeToggle({ variant, initialTheme }: ThemeToggleProps) {
               aria-pressed={pressed}
               onClick={() => choose(option)}
               className={cn(
-                'flex min-h-11 items-center justify-center gap-2 border text-sm font-medium focus-visible:outline-none focus-visible:ring-2',
+                'flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2',
                 variant === 'sidebar'
                   ? cn(
                       'focus-visible:ring-sidebar-foreground',
                       pressed
-                        ? 'border-sidebar-foreground bg-sidebar-accent text-sidebar-accent-foreground'
-                        : 'border-sidebar-border text-sidebar-muted hover:text-sidebar-foreground',
+                        ? 'bg-sidebar-foreground text-sidebar shadow-sm'
+                        : 'text-sidebar-muted hover:text-sidebar-foreground',
                     )
                   : cn(
                       'focus-visible:ring-ring',
-                      pressed ? 'border-primary bg-card text-primary' : 'border-border bg-card text-foreground hover:bg-secondary/60',
+                      pressed ? 'bg-card text-primary shadow-sm' : 'text-muted-foreground hover:text-foreground',
                     ),
               )}
             >

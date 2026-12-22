@@ -205,7 +205,7 @@ export function ImportHistory({ refreshKey }: ImportHistoryProps) {
       revertState.kind === 'reverted' && revertState.batchId === batch.id;
     const canRevert = batch.status === 'committed';
     return (
-      <li key={batch.id} className="border border-border bg-card p-3 sm:p-4">
+      <li key={batch.id} className="rounded-2xl border border-border/70 bg-card shadow-card p-3 sm:p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -251,7 +251,7 @@ export function ImportHistory({ refreshKey }: ImportHistoryProps) {
             onKeyDown={(event) => {
               if (event.key === 'Escape') cancelConfirm();
             }}
-            className="mt-3 border border-warning bg-warning-soft p-3 text-sm text-foreground"
+            className="rounded-2xl mt-3 border border-warning bg-warning-soft p-3 text-sm text-foreground"
           >
             <p id={`revert-prompt-${batch.id}`} className="font-medium">{revertPrompt(confirmingBatch)}</p>
             <p id={`revert-detail-${batch.id}`} className="mt-1 text-xs text-muted-foreground">
@@ -333,7 +333,7 @@ export function ImportHistory({ refreshKey }: ImportHistoryProps) {
         <>
           {main.length > 0 ? <ul className="flex flex-col gap-2">{main.map(renderBatch)}</ul> : null}
           {hidden.length > 0 ? (
-            <details className="border border-border bg-card">
+            <details className="rounded-2xl border border-border/70 bg-card shadow-card">
               <summary className="flex min-h-11 cursor-pointer items-center px-3 text-sm font-medium text-foreground sm:px-4">
                 {hiddenBatchesLabel(hidden.length)}
               </summary>

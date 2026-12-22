@@ -42,7 +42,7 @@ export function ProjectedBalance({ state }: { state: ProjectedState }) {
     return (
       <section
         aria-labelledby="dashboard-projected-heading"
-        className="border border-border bg-card p-4 sm:p-5"
+        className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
       >
         <h2 id="dashboard-projected-heading" className="mb-3 text-base font-semibold text-foreground">
           Saldo projetado
@@ -62,7 +62,7 @@ export function ProjectedBalance({ state }: { state: ProjectedState }) {
       <section
         aria-labelledby="dashboard-projected-heading"
         role="alert"
-        className="border border-warning/50 bg-warning-soft p-4 text-sm text-warning sm:p-5"
+        className="rounded-2xl border border-warning/50 bg-warning-soft p-4 text-sm text-warning sm:p-5"
       >
         <h2 id="dashboard-projected-heading" className="mb-1 flex items-center gap-2 text-base font-semibold">
           <AlertTriangle className="h-5 w-5" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function ProjectedBalance({ state }: { state: ProjectedState }) {
   return (
     <section
       aria-labelledby="dashboard-projected-heading"
-      className="flex flex-col gap-2 border border-border bg-card p-4 sm:p-5"
+      className="flex flex-col gap-2 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="dashboard-projected-heading" className="text-base font-semibold text-foreground">

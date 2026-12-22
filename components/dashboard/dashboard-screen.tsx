@@ -129,7 +129,7 @@ export function DashboardScreen({
         actions={
           <Link
             href="/importar"
-            className="inline-flex min-h-11 items-center justify-center bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:min-h-9"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 sm:min-h-10"
           >
             Importar fatura
           </Link>
@@ -181,7 +181,7 @@ export function DashboardScreen({
       </div>
 
       <details>
-        <summary className="flex min-h-11 cursor-pointer items-center gap-2 border border-border bg-card px-4 py-3 text-sm font-medium text-foreground sm:px-5">
+        <summary className="flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl border border-border/70 bg-card shadow-card px-4 py-3 text-sm font-medium text-foreground sm:px-5">
           Renda passiva em 20 anos
         </summary>
         <div className="mt-3">

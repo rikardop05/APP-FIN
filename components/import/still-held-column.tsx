@@ -26,7 +26,7 @@ export function StillHeldColumn({ stillHeld, recalculating = false }: StillHeldC
       </div>
 
       {stillHeld.count === 0 ? (
-        <p className="border border-dashed border-input px-3 py-4 text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-dashed border-input px-3 py-4 text-sm text-muted-foreground">
           Este lote não projeta parcelas futuras.
         </p>
       ) : (

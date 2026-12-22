@@ -84,7 +84,7 @@ export function Headline({
 
   return (
     <div className="flex flex-col gap-3">
-      <section aria-labelledby="dashboard-sobra-heading" className="flex flex-col gap-3 border border-border bg-card p-4 sm:p-5">
+      <section aria-labelledby="dashboard-sobra-heading" className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5">
         <div className="flex flex-col gap-1">
           <h2 id="dashboard-sobra-heading" className="text-sm font-medium text-muted-foreground">
             {surplusLabel(competence, surplusCents)}
@@ -170,7 +170,7 @@ export function Headline({
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" aria-label="Pendências">
         <a
           href="#pendencias"
-          className="inline-flex min-h-9 items-center border border-border bg-secondary px-3 text-xs font-medium text-foreground hover:bg-secondary/70"
+          className="inline-flex min-h-9 items-center rounded-2xl border border-border/70 bg-secondary px-3 text-xs font-medium text-foreground hover:bg-secondary/70"
         >
           {pendingTitle(pending.total)}
         </a>

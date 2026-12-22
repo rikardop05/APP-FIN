@@ -173,7 +173,7 @@ function OccurrencesPreview({
   );
 
   return (
-    <div className="mt-3 border border-warning/50 bg-warning-soft p-3">
+    <div className="rounded-2xl mt-3 border border-warning/50 bg-warning-soft p-3">
       <p className="text-xs font-medium text-warning">
         {previewText.title(previewMonths)}
       </p>
@@ -234,7 +234,7 @@ function DialogShell({
       }}
     >
       <div
-        className="max-h-[90vh] w-full overflow-y-auto border border-border bg-background p-4 shadow-lg sm:max-w-2xl sm:p-6"
+        className="max-h-[90vh] w-full overflow-y-auto rounded-3xl border border-border/70 bg-card shadow-float p-4 shadow-float sm:max-w-2xl sm:p-6"
         role="dialog"
         aria-modal="true"
       >
@@ -465,7 +465,7 @@ function ExpenseDialog({
           </span>
         </label>
         {options.accounts.length === 0 && options.cards.length === 0 ? (
-          <p className=" border border-border bg-muted px-3 py-2 text-sm sm:col-span-2">
+          <p className=" rounded-2xl border border-border/70 bg-muted px-3 py-2 text-sm sm:col-span-2">
             Não há conta nem cartão ativo. Cadastre uma conta antes de criar uma despesa fixa.
           </p>
         ) : null}
@@ -677,7 +677,7 @@ function IncomeDialog({
           </Select>
         </label>
         {options.accounts.length === 0 ? (
-          <p className=" border border-border bg-muted px-3 py-2 text-sm sm:col-span-2">
+          <p className=" rounded-2xl border border-border/70 bg-muted px-3 py-2 text-sm sm:col-span-2">
             Não há conta ativa. Cadastre uma conta antes de criar uma receita: ela precisa cair
             em algum lugar para entrar no saldo e no fluxo de caixa.
           </p>
@@ -788,7 +788,7 @@ function ItemCard({
   busy: boolean;
 }) {
   return (
-    <article className=" border border-border bg-background p-4">
+    <article className=" rounded-3xl border border-border/70 bg-card shadow-float p-4">
       {children}
       <div className="mt-3 flex flex-wrap gap-2">
         <Button
@@ -1028,12 +1028,12 @@ export function RecurringScreen({
   return (
     <div className="flex flex-col gap-6">
       {error && !creatingExpense && !editingExpense && !creatingIncome && !editingIncome ? (
-        <div role="alert" className="border border-destructive/50 bg-destructive-soft p-3 text-sm text-destructive">
+        <div role="alert" className="rounded-2xl border border-destructive/50 bg-destructive-soft p-3 text-sm text-destructive">
           {error}
         </div>
       ) : null}
       {deleted ? (
-        <div role="status" className="border border-success/50 bg-success-soft p-3 text-sm text-success">
+        <div role="status" className="rounded-2xl border border-success/50 bg-success-soft p-3 text-sm text-success">
           Item desativado. As ocorrências previstas não aparecem mais no fluxo de caixa.
         </div>
       ) : null}
@@ -1051,7 +1051,7 @@ export function RecurringScreen({
           <ul className="flex flex-col gap-3">
             {openSuggestions.map((suggestion) => (
               <li key={suggestion.key}>
-                <article className="flex flex-col gap-3 border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+                <article className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 flex-col gap-1">
                     <span className="truncate text-sm font-medium text-foreground" title={suggestion.description}>
                       {suggestion.description}

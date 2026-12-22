@@ -98,7 +98,7 @@ export function BarChart({ series, groups, ariaLabel, maxLabel, height = 220 }: 
                     y={baseY - barH}
                     width={barW}
                     height={barH}
-                    rx={1.5}
+                    rx={Math.min(6, barW / 2)}
                     className={s.fillClass}
                   >
                     <title>{group.titles[s.id] ?? ''}</title>
@@ -127,7 +127,7 @@ export function BarChart({ series, groups, ariaLabel, maxLabel, height = 220 }: 
         {series.map((s) => (
           <li key={s.id} className="flex items-center gap-1.5">
             <svg width={10} height={10} aria-hidden="true">
-              <rect width={10} height={10} rx={2} className={s.fillClass} />
+              <rect width={10} height={10} rx={3} className={s.fillClass} />
             </svg>
             {s.label}
           </li>

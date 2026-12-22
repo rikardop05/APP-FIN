@@ -18,15 +18,17 @@ describe('estrutura do ui-kit e do shell', () => {
   it('controles de formulário e botão têm alvo de 44px no celular e compactam a partir de sm', () => {
     for (const file of ['button', 'input', 'select']) {
       expect(read(`components/ui-kit/${file}.tsx`), file).toContain('h-11');
-      expect(read(`components/ui-kit/${file}.tsx`), file).toMatch(/sm:h-(8|9)/);
+      expect(read(`components/ui-kit/${file}.tsx`), file).toMatch(/sm:h-(9|10)/);
     }
   });
 
-  it('ui-kit e nav não usam rótulos abaixo de 12px nem cantos arredondados', () => {
+  it('ui-kit e nav não usam rótulos abaixo de 12px e usam cantos arredondados', () => {
     for (const { file, text } of [...sourcesIn('components/ui-kit'), ...sourcesIn('components/nav')]) {
       expect(text, file).not.toMatch(/text-\[(9|10|11)px\]/);
-      expect(text, file).not.toMatch(/\brounded(-[a-z0-9]+)?\b/);
     }
+    expect(read('components/ui-kit/button.tsx')).toContain('rounded-full');
+    expect(read('components/ui-kit/canhoto.tsx')).toContain('rounded-2xl');
+    expect(read('components/nav/sidebar-nav.tsx')).toContain('rounded-full');
   });
 
   it('o guilhochê só aparece em componentes de identidade', () => {
@@ -57,12 +59,13 @@ describe('estrutura do ui-kit e do shell', () => {
     expect(layout).toContain('resolveTheme');
   });
 
-  it('o Tailwind usa o atributo de tema (escuro padrão) e tem cantos retos', () => {
+  it('o Tailwind usa o atributo de tema (claro padrão) e tem cantos arredondados', () => {
     const config = read('tailwind.config.ts');
-    expect(config).toContain('data-theme="light"');
+    expect(config).toContain('data-theme="dark"');
     const radius = /borderRadius: {([^}]*)}/.exec(config)?.[1] ?? '';
     expect(radius).not.toBe('');
-    expect(radius).not.toMatch(/: '(?!0px)/);
+    expect(radius).toContain('full: \'9999px\'');
+    expect(radius).toContain('\'2xl\': \'1.5rem\'');
   });
 
   it('a barra inferior tem 4 destinos diretos, com Fluxo entre eles', () => {
@@ -121,11 +124,11 @@ describe('Token, Not Palette', () => {
     }
   });
 
-  it('o guilhochê lê o token (máscara), sem cor fixa no CSS', () => {
+  it('o fundo de identidade lê o token, sem cor fixa no CSS', () => {
     const css = read('app/globals.css');
     expect(css).not.toMatch(/2E8C7A|5FD0BA/i);
     expect(css).toContain('hsl(var(--primary) / var(--guilhoche-paper))');
-    expect(css).toContain('mask-image');
+    expect(css).toContain('radial-gradient');
   });
 
   it('sem kicker em caixa-alta espaçada acima de título na capa do lote e no veredito', () => {
@@ -140,11 +143,12 @@ describe('Token, Not Palette', () => {
   });
 });
 
-describe('tema escuro por padrão e Lançamentos em canhotos', () => {
-  it('o servidor lê o cookie de tema e o padrão é o escuro', async () => {
+describe('tema claro por padrão e Lançamentos em canhotos', () => {
+  it('o servidor lê o cookie de tema e o padrão é o claro', async () => {
     const { resolveTheme } = await import('@/components/nav/theme');
-    expect(resolveTheme(undefined)).toBe('dark');
-    expect(resolveTheme('qualquer')).toBe('dark');
+    expect(resolveTheme(undefined)).toBe('light');
+    expect(resolveTheme('qualquer')).toBe('light');
+    expect(resolveTheme('dark')).toBe('dark');
     expect(resolveTheme('light')).toBe('light');
     expect(read('app/layout.tsx')).toContain('THEME_COOKIE');
   });

@@ -44,7 +44,7 @@ type CommittedCardProps = {
 const STRIP_MONTHS = 12;
 
 /** Canhoto dentro do card não vira caixa (card dentro de card): só a régua de cima. */
-const FLAT = 'border-0 border-t border-border';
+const FLAT = 'rounded-2xl border border-border/60 shadow-sm';
 
 /**
  * "Comprometido nos cartões", compacto: o valor do MÊS QUE VEM em destaque com as duas linhas de composição
@@ -86,7 +86,7 @@ export function CommittedCard({
   const stripMax = strip.reduce((max, month) => Math.max(max, month.debtCents), 0);
 
   return (
-    <section id="comprometido" aria-labelledby="dashboard-committed-heading" className="flex scroll-mt-4 flex-col gap-4 border border-border bg-card p-4 sm:p-5">
+    <section id="comprometido" aria-labelledby="dashboard-committed-heading" className="flex scroll-mt-4 flex-col gap-4 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5">
       <h2 id="dashboard-committed-heading" className="text-base font-semibold text-foreground">
         Comprometido nos cartões
       </h2>

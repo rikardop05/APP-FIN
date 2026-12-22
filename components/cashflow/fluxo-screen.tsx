@@ -86,7 +86,7 @@ export function FluxoScreen({ input, projection, composition, warnings, overdueU
 
       <section
         aria-labelledby="fluxo-chart-heading"
-        className="flex flex-col gap-2 border border-border bg-card p-4 sm:p-5"
+        className="flex flex-col gap-2 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="fluxo-chart-heading" className="text-base font-semibold">

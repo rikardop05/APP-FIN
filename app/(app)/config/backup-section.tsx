@@ -97,8 +97,8 @@ export function BackupSection() {
           Um arquivo com todos os dados da casa. Restaurar só funciona numa casa ainda sem dados, e nunca sobrescreve nada.
         </p>
       </div>
-      <div className="flex flex-col gap-2 border border-border bg-card p-4 sm:flex-row sm:flex-wrap">
-        <a href="/api/backup" download className={`${linkClass} border border-border bg-background text-foreground hover:bg-secondary/60`}>
+      <div className="flex flex-col gap-2 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:flex-row sm:flex-wrap">
+        <a href="/api/backup" download className={`${linkClass} rounded-3xl border border-border/70 bg-card shadow-float text-foreground hover:bg-secondary/60`}>
           <Download className="h-4 w-4" aria-hidden="true" />
           Baixar backup
         </a>
@@ -116,8 +116,8 @@ export function BackupSection() {
         <p
           className={
             message.tone === 'error'
-              ? 'border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive'
-              : 'border border-success/50 bg-success-soft px-3 py-2 text-sm text-success'
+              ? 'rounded-2xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive'
+              : 'rounded-2xl border border-success/50 bg-success-soft px-3 py-2 text-sm text-success'
           }
           role={message.tone === 'error' ? 'alert' : 'status'}
         >
@@ -128,7 +128,7 @@ export function BackupSection() {
       {pending ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/20 p-0 sm:items-center sm:p-4" role="presentation">
           <div
-            className="max-h-[90vh] w-full overflow-y-auto border border-border bg-background p-4 shadow-lg sm:max-w-xl sm:p-6"
+            className="max-h-[90vh] w-full overflow-y-auto rounded-3xl border border-border/70 bg-card shadow-float p-4 shadow-float sm:max-w-xl sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="backup-dialog-title"
@@ -145,7 +145,7 @@ export function BackupSection() {
               </ul>
             ) : null}
             {refusal ? (
-              <p className="mt-3 border border-warning/50 bg-warning-soft px-3 py-2 text-sm text-warning" role="alert">
+              <p className="mt-3 rounded-2xl border border-warning/30 bg-warning-soft px-3.5 py-2.5 text-sm text-warning" role="alert">
                 {refusal}
               </p>
             ) : null}

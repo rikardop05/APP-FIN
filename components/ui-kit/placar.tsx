@@ -17,22 +17,14 @@ export type PlacarItem = {
 };
 
 type PlacarProps = {
-  /** Título do bloco de identidade (guilhochê), ex.: "Lote". */
   title?: string;
   items: PlacarItem[];
-  /** Ação principal à direita (ex.: botão Confirmar). Função: recebe se o placar está expandido (celular). */
   action?: ReactNode | ((expanded: boolean) => ReactNode);
-  /** `sticky`: rodapé fixo à tela (acima da barra inferior no celular). `static`: bloco comum. */
   position?: 'sticky' | 'static';
-  /**
-   * Celular: o placar fecha numa linha só (o item `primary` mais a ação) e abre no toque, mostrando todos
-   * os totais. No desktop (a partir de `sm`) é sempre aberto.
-   */
   collapsible?: boolean;
   className?: string;
 };
 
-/** Cor do valor pelo tom: confere = verde, diverge = vermelho de carimbo, neutro = tinta. */
 const TONE_TEXT: Record<PlacarTone, string> = {
   ok: 'text-success',
   danger: 'text-destructive',
@@ -40,9 +32,8 @@ const TONE_TEXT: Record<PlacarTone, string> = {
 };
 
 /**
- * Placar: rodapé de totais (Total da fatura, Incluído, Diferença). O bloco de identidade leva o
- * guilhochê; os NÚMEROS ficam em fundo sólido (`bg-card`), nunca sobre o desenho. No celular, com
- * `collapsible`, ocupa uma linha e expande no toque (aria-expanded).
+ * Placar: rodapé de totais (Total da fatura, Incluído, Diferença) em cartão arredondado flutuante.
+ * No celular, com `collapsible`, ocupa uma linha e expande no toque (aria-expanded).
  */
 export function Placar({ title, items, action, position = 'static', collapsible = false, className }: PlacarProps) {
   const [expanded, setExpanded] = useState(false);
@@ -52,15 +43,15 @@ export function Placar({ title, items, action, position = 'static', collapsible 
     <section
       aria-label={title ?? 'Totais'}
       className={cn(
-        'flex border-t-2 border-foreground bg-card sm:flex-row',
+        'flex overflow-hidden rounded-3xl border border-border/70 bg-card shadow-float sm:flex-row',
         oneLine ? 'flex-row' : 'flex-col',
-        position === 'sticky' && 'sticky bottom-[var(--bottom-nav-h)] z-20 md:bottom-0',
+        position === 'sticky' && 'sticky bottom-[calc(var(--bottom-nav-h)+0.5rem)] z-20 md:bottom-4',
         className,
       )}
     >
       {title ? (
-        <Guilhoche className="hidden items-center px-4 py-2 text-xs font-semibold uppercase tracking-widest text-foreground sm:flex sm:w-28">
-          <span className="bg-card px-1.5 py-0.5">{title}</span>
+        <Guilhoche className="hidden items-center px-4 py-2 text-xs font-semibold text-foreground sm:flex sm:w-28">
+          <span className="rounded-full bg-card/90 px-2.5 py-1 text-primary shadow-sm">{title}</span>
         </Guilhoche>
       ) : null}
       <div className="flex min-w-0 flex-1 items-stretch">
@@ -70,14 +61,14 @@ export function Placar({ title, items, action, position = 'static', collapsible 
             aria-expanded={expanded}
             aria-label={expanded ? 'Ocultar totais' : 'Ver todos os totais'}
             onClick={() => setExpanded((current) => !current)}
-            className="flex min-h-11 w-11 shrink-0 items-center justify-center border-r border-border text-muted-foreground hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:hidden"
+            className="flex min-h-11 w-11 shrink-0 items-center justify-center border-r border-border/60 text-muted-foreground hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:hidden"
           >
             <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} aria-hidden="true" />
           </button>
         ) : null}
         <dl
           className={cn(
-            'grid min-w-0 flex-1 auto-cols-fr grid-flow-col divide-x divide-border',
+            'grid min-w-0 flex-1 auto-cols-fr grid-flow-col divide-x divide-border/60',
             hideOthers && 'max-sm:[&>div:not([data-primary])]:hidden',
           )}
         >
@@ -85,7 +76,7 @@ export function Placar({ title, items, action, position = 'static', collapsible 
             <div
               key={item.label}
               data-primary={item.primary ? '' : undefined}
-              className="flex min-w-0 flex-col justify-center px-3 py-1.5 sm:py-2"
+              className="flex min-w-0 flex-col justify-center px-3 py-2 sm:py-2.5"
             >
               <dt className="text-xs text-muted-foreground">{item.label}</dt>
               <dd className={cn('num text-base font-semibold sm:text-lg', TONE_TEXT[item.tone ?? 'neutral'])}>
@@ -98,7 +89,7 @@ export function Placar({ title, items, action, position = 'static', collapsible 
       {action ? (
         <div
           className={cn(
-            'flex items-center justify-end border-border p-2 sm:w-auto sm:border-l sm:border-t-0',
+            'flex items-center justify-end border-border/60 p-2.5 sm:w-auto sm:border-l sm:border-t-0',
             oneLine ? 'border-l' : 'w-full border-t',
           )}
         >

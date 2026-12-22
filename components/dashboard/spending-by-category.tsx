@@ -47,7 +47,7 @@ export function SpendingByCategory({ items: unsortedItems, competence }: Spendin
     return (
       <section
         aria-labelledby="dashboard-spending-heading"
-        className="border border-border bg-card p-4 sm:p-5"
+        className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
       >
         <div className="mb-3">
           <h2 id="dashboard-spending-heading" className="text-base font-semibold text-foreground">
@@ -96,7 +96,7 @@ export function SpendingByCategory({ items: unsortedItems, competence }: Spendin
         </div>
         <div className="flex items-center gap-3">
           <div
-            className="h-2 flex-1 overflow-hidden bg-secondary"
+            className="h-2 flex-1 overflow-hidden rounded-full bg-secondary"
             role="img"
             aria-label={`${item.name}: ${Math.round(width)}% do maior gasto da lista`}
           >
@@ -120,7 +120,7 @@ export function SpendingByCategory({ items: unsortedItems, competence }: Spendin
   return (
     <section
       aria-labelledby="dashboard-spending-heading"
-      className="border border-border bg-card p-4 sm:p-5"
+      className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
     >
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>

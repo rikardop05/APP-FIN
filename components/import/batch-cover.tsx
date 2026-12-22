@@ -16,26 +16,23 @@ type BatchCoverProps = {
 
 function Dado({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col bg-card px-3 py-2">
+    <div className="flex min-w-0 flex-col bg-card px-4 py-3">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="truncate text-sm font-medium text-foreground">{children}</dd>
+      <dd className="truncate text-sm font-semibold text-foreground">{children}</dd>
     </div>
   );
 }
 
-/**
- * Capa do lote: a capa do carnê. Identidade (banco e cartão) sobre o guilhochê; cada dado fica num
- * bloco de papel sólido, e nenhum número fica sobre o desenho.
- */
+/** Capa do lote em cartão arredondado com identidade suave no topo e dados em blocos claros. */
 export function BatchCover({ bankKey, sourceName, competence, documentDate, fileName, rowsRead }: BatchCoverProps) {
   return (
-    <section aria-label="Capa do lote" className="border border-border">
-      <Guilhoche className="flex flex-col gap-1 border-b border-border px-4 py-4">
-        <h2 className="w-fit bg-card px-1.5 text-2xl font-semibold tracking-tight text-foreground">
+    <section aria-label="Capa do lote" className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card">
+      <Guilhoche className="flex flex-col gap-1 border-b border-border/60 px-5 py-5">
+        <h2 className="w-fit rounded-full bg-card/90 px-3 py-1 text-2xl font-bold tracking-tight text-foreground shadow-sm">
           {bankKey === null ? sourceName : `${bankLabel(bankKey)} · ${sourceName}`}
         </h2>
       </Guilhoche>
-      <dl className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-px bg-border/60 sm:grid-cols-4">
         <Dado label="Competência">{competenceLong(competence)}</Dado>
         <Dado label={documentDate?.kind === 'statement_date' ? 'Emitida em' : 'Vencimento'}>
           {documentDate ? formatDateBR(documentDate.date) : 'Não impresso'}

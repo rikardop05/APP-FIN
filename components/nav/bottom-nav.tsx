@@ -13,30 +13,18 @@ import type { Theme } from './theme';
 
 const OVERFLOW_PANEL_ID = 'bottom-nav-overflow';
 
-/** Alvo de toque de 44px ou mais, rótulo de 12px (piso do mundo), indicador de ativo na régua de cima. */
 const TAB_CLASS =
-  'relative flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';
+  'relative flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';
 
-/** Bloco do painel "Mais":grade de três colunas, rótulos de seção na largura toda. */
 const TILE_CLASS =
-  'flex min-h-[44px] flex-col items-center justify-center gap-1 border px-2 py-3 text-center text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-3 text-center text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
-/** Cabeçalho de seção, igual ao da lombada: rótulo em caixa alta com tracking leve. */
 const GROUP_HEADING_CLASS =
-  'col-span-full pt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground first:pt-0';
+  'col-span-full pt-1 text-xs font-semibold text-muted-foreground first:pt-0';
 
 /**
- * Navegação inferior, visível abaixo de `md`. As rotas ficam todas alcançáveis: as marcadas
- * `mobile: 'primary'` em `nav-items.ts` (Painel, Lançamentos, Cartões, Fluxo) como toque direto,
- * as demais atrás do botão "Mais" (10 abas lado a lado não caberiam com alvo legível em 390px), em
- * painel agrupado nas mesmas seções da lombada ("Mês", "Adiante", "Config").
- *
- * O painel do "Mais" é navegação revelada, não um menu de comandos: por isso é `<nav>`, não
- * `role="menu"`. Fecha com Escape e devolve o foco ao botão que o abriu.
- *
- * Área segura do iPhone: a barra cresce `env(safe-area-inset-bottom)` para baixo (com o
- * `viewport-fit=cover` do layout raiz). A altura total é a variável `--bottom-nav-h` (globals.css),
- * a mesma que o painel do "Mais" e o rodapé fixo das telas (`Placar`) somam.
+ * Navegação inferior flutuante (celular): pílula arredondada com sombra suave, abas primárias
+ * diretas e "Mais" abrindo um painel em folha arredondada com as mesmas seções da lateral.
  */
 export function BottomNav({ theme }: { theme: Theme }) {
   const pathname = usePathname();
@@ -46,7 +34,6 @@ export function BottomNav({ theme }: { theme: Theme }) {
   const panelRef = useRef<HTMLElement>(null);
 
   const activeHref = activeNavItemHref(pathname);
-  // Da lista agrupada só entra no painel o que não é aba direta da barra inferior.
   const primary = NAV_GROUPS.flatMap((group) => group.items).filter((item) => item.mobile === 'primary');
   const overflowGroups = NAV_GROUPS.map((group) => ({
     ...group,
@@ -68,7 +55,9 @@ export function BottomNav({ theme }: { theme: Theme }) {
         aria-current={active ? 'page' : undefined}
         className={cn(
           TILE_CLASS,
-          active ? 'border-primary bg-card text-primary' : 'border-border bg-card text-foreground hover:bg-secondary/60',
+          active
+            ? 'border-primary/30 bg-primary/10 text-primary'
+            : 'border-border/60 bg-card text-foreground hover:bg-secondary/60',
         )}
       >
         <Icon className="h-5 w-5" aria-hidden="true" />
@@ -87,7 +76,6 @@ export function BottomNav({ theme }: { theme: Theme }) {
         triggerRef.current?.focus();
         return;
       }
-      // Focus trap: com o painel aberto (aria-modal), o Tab circula só dentro dele.
       if (event.key !== 'Tab' || panelRef.current === null) return;
       const focusables = panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
       const first = focusables[0];
@@ -123,26 +111,25 @@ export function BottomNav({ theme }: { theme: Theme }) {
             aria-label="Fechar menu"
             tabIndex={-1}
             onClick={closeAndReturnFocus}
-            className="absolute inset-0 bg-foreground/30"
+            className="absolute inset-0 bg-foreground/35 backdrop-blur-sm"
           />
           <nav
             id={OVERFLOW_PANEL_ID}
             ref={panelRef}
             aria-label="Mais opções"
-            className="absolute inset-x-0 bottom-[var(--bottom-nav-h)] max-h-[calc(100dvh-var(--bottom-nav-h))] overflow-y-auto border-t-2 border-foreground bg-background p-3 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))]"
+            className="absolute inset-x-3 bottom-[calc(var(--bottom-nav-h)+0.5rem)] max-h-[calc(100dvh-var(--bottom-nav-h)-1.5rem)] overflow-y-auto rounded-[1.75rem] rounded-2xl border border-border/70 bg-card p-4 shadow-float"
           >
-            <div className="mb-2 flex items-center justify-between px-1">
+            <div className="mb-3 flex items-center justify-between px-1">
               <span className="text-sm font-semibold text-foreground">Mais opções</span>
               <button
                 type="button"
                 onClick={closeAndReturnFocus}
                 aria-label="Fechar"
-                className="flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="picote mb-3" aria-hidden="true" />
             <div className="grid grid-cols-3 gap-2">
               {overflowGroups.map((group, groupIndex) => (
                 <Fragment key={group.key}>
@@ -152,7 +139,7 @@ export function BottomNav({ theme }: { theme: Theme }) {
               ))}
               <SignOutButton variant="tile" />
             </div>
-            <div className="mt-3 border-t border-border pt-3">
+            <div className="mt-4 border-t border-border/60 pt-4">
               <ThemeToggle variant="panel" initialTheme={theme} />
             </div>
           </nav>
@@ -161,7 +148,7 @@ export function BottomNav({ theme }: { theme: Theme }) {
 
       <nav
         aria-label="Navegação principal"
-        className="fixed inset-x-0 bottom-0 z-30 flex h-[var(--bottom-nav-h)] border-t border-border bg-background pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] md:hidden"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex h-16 items-center gap-1 rounded-full border border-border/70 bg-card/95 px-1.5 shadow-float backdrop-blur md:hidden"
       >
         {primary.map((item) => {
           const active = item.href === activeHref;
@@ -172,11 +159,8 @@ export function BottomNav({ theme }: { theme: Theme }) {
               href={item.href}
               aria-label={item.label}
               aria-current={active ? 'page' : undefined}
-              className={cn(TAB_CLASS, active ? 'text-primary' : 'text-muted-foreground')}
+              className={cn(TAB_CLASS, active ? 'bg-secondary text-primary' : 'text-muted-foreground')}
             >
-              {active ? (
-                <span aria-hidden="true" className="absolute inset-x-3 top-0 h-0.5 bg-primary" />
-              ) : null}
               <Icon className="h-5 w-5" aria-hidden="true" />
               {item.short ?? item.label}
             </Link>
@@ -188,11 +172,8 @@ export function BottomNav({ theme }: { theme: Theme }) {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls={OVERFLOW_PANEL_ID}
-          className={cn(TAB_CLASS, open || overflowActive ? 'text-primary' : 'text-muted-foreground')}
+          className={cn(TAB_CLASS, open || overflowActive ? 'bg-secondary text-primary' : 'text-muted-foreground')}
         >
-          {overflowActive && !open ? (
-            <span aria-hidden="true" className="absolute inset-x-3 top-0 h-0.5 bg-primary" />
-          ) : null}
           <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
           Mais
         </button>

@@ -295,7 +295,7 @@ export function BudgetScreen({ today }: { today: string }) {
         {loadError !== null ? (
           <div
             role="alert"
-            className="flex flex-col gap-2 border border-destructive/50 bg-destructive-soft px-3 py-3 text-sm text-foreground"
+            className="rounded-2xl flex flex-col gap-2 border border-destructive/50 bg-destructive-soft px-3 py-3 text-sm text-foreground"
           >
             <span>{loadError}</span>
             <div>
@@ -340,7 +340,7 @@ export function BudgetScreen({ today }: { today: string }) {
             ) : null}
 
             {monthTotals !== null ? (
-              <section aria-labelledby="budget-total-heading" className="flex flex-col gap-2 border border-border bg-card p-4">
+              <section aria-labelledby="budget-total-heading" className="flex flex-col gap-2 rounded-2xl border border-border/70 bg-card shadow-card p-4">
                 <h2 id="budget-total-heading" className="text-sm font-medium text-muted-foreground">
                   Total de {competenceLabel(period)}
                 </h2>
@@ -369,7 +369,7 @@ export function BudgetScreen({ today }: { today: string }) {
                       </span>
                     </p>
                     <div
-                      className="h-2 overflow-hidden bg-secondary"
+                      className="h-2 overflow-hidden rounded-full bg-secondary"
                       role="img"
                       aria-label={expectedUsageText(monthTotals.budgeted.usageBp)}
                     >
@@ -399,7 +399,7 @@ export function BudgetScreen({ today }: { today: string }) {
               </section>
             ) : null}
 
-            <div className="flex flex-col gap-3 border border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-card shadow-card p-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 <Button variant="outline" size="sm" disabled={busy} onClick={() => void suggest('previous')}>
                   Repetir mês anterior
@@ -444,10 +444,10 @@ export function BudgetScreen({ today }: { today: string }) {
                 role={message.kind === 'error' ? 'alert' : 'status'}
                 className={
                   message.kind === 'error'
-                    ? 'border border-destructive/50 bg-destructive-soft px-3 py-2 text-sm text-foreground'
+                    ? 'rounded-2xl border border-destructive/50 bg-destructive-soft px-3 py-2 text-sm text-foreground'
                     : message.kind === 'success'
-                      ? 'border border-success/50 bg-success-soft px-3 py-2 text-sm text-foreground'
-                      : 'border border-border bg-muted px-3 py-2 text-sm text-foreground'
+                      ? 'rounded-2xl border border-success/50 bg-success-soft px-3 py-2 text-sm text-foreground'
+                      : 'rounded-2xl border border-border/70 bg-muted px-3 py-2 text-sm text-foreground'
                 }
               >
                 {message.text}
@@ -633,7 +633,7 @@ function CategoryRow({
           <>
             {/* Barra curta: a cor que conta o realizado + previsto aparece mesmo na linha compacta. */}
             <div
-              className="h-1.5 min-w-[8rem] max-w-56 flex-1 overflow-hidden bg-secondary"
+              className="h-1.5 min-w-[8rem] max-w-56 flex-1 overflow-hidden rounded-full bg-secondary"
               role="img"
               aria-label={expectedUsageText(row.usageBp)}
             >

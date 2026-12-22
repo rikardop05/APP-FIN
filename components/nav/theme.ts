@@ -1,22 +1,22 @@
 /**
- * Tema do app: ESCURO é o padrão para todos (decisão do Ricardo, 2026-10-09), independente do
- * sistema; o claro só entra por escolha da pessoa. A escolha vive num cookie que o servidor lê
- * (`app/layout.tsx`), então a página já chega no tema certo, sem piscar.
+ * Tema do app: CLARO é o padrão da Mesa de Planejamento; o escuro entra por escolha da pessoa.
+ * A escolha vive num cookie que o servidor lê (`app/layout.tsx`), então a página já chega no
+ * tema certo, sem piscar.
  */
 
 export type Theme = 'dark' | 'light';
 
 export const THEME_COOKIE = 'theme';
 
-/** Cor da barra do navegador por tema (a mesa no escuro, o papel no claro). */
+/** Cor da barra do navegador por tema (mesa clara / mesa noturna). */
 export const THEME_COLOR: Record<Theme, string> = {
-  dark: '#0A1010',
-  light: '#F1F6F4',
+  dark: '#0D161A',
+  light: '#F8F5EF',
 };
 
-/** Qualquer valor que não seja `light` é o padrão: escuro. */
+/** Qualquer valor que não seja `dark` é o padrão claro. */
 export function resolveTheme(value: string | undefined | null): Theme {
-  return value === 'light' ? 'light' : 'dark';
+  return value === 'dark' ? 'dark' : 'light';
 }
 
 /** Valor do cookie para `document.cookie`: um ano, no site todo. */

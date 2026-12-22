@@ -16,7 +16,7 @@ export default function RouteError({ error, reset }: { error: Error & { digest?:
   }, [error]);
 
   return (
-    <div role="alert" className="flex flex-col items-start gap-3 border border-destructive bg-card p-4 sm:p-6">
+    <div role="alert" className="flex flex-col items-start gap-3 rounded-3xl border border-destructive/40 bg-card p-4 shadow-card sm:p-6">
       <h1 className="text-lg font-semibold">Não foi possível carregar esta tela</h1>
       <p className="text-sm text-muted-foreground">
         Algo deu errado ao buscar os dados. Nada foi alterado. Tente de novo; se continuar, volte em alguns instantes.

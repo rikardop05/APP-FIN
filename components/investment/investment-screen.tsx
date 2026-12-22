@@ -36,7 +36,7 @@ import {
 } from './schemas';
 
 const inputClass =
-  'h-11 w-full border border-input bg-card px-3 text-base sm:h-9 sm:text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring';
+  'rounded-2xl h-11 w-full border border-input bg-card px-3 text-base sm:h-9 sm:text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring';
 
 function Field({ label, htmlFor, error, hint, children }: { label: string; htmlFor: string; error?: string; hint?: string; children: ReactNode }) {
   return (
@@ -66,7 +66,7 @@ async function readData(response: Response): Promise<InvestmentData> {
 /** Avisos permanentes do módulo (RF-INV-01 e RF-INV-03): aparecem em toda visita, sem fechar. */
 function Notices() {
   return (
-    <div className="mt-4 flex flex-col gap-1 border border-border bg-secondary/40 px-4 py-3 text-sm" role="note">
+    <div className="mt-4 flex flex-col gap-1 rounded-2xl border border-border/70 bg-secondary/40 px-4 py-3 text-sm" role="note">
       <p><strong className="font-semibold">Valores em R$ de hoje.</strong> Tudo aqui está no poder de compra de hoje, já descontada a inflação.</p>
       <p className="text-muted-foreground">Retorno passado não é garantia de retorno futuro. Os cenários são hipóteses para planejar, não previsões.</p>
     </div>
@@ -174,7 +174,7 @@ function CreatePlan({ onCreated }: { onCreated: (data: InvestmentData) => void }
   }
 
   return (
-    <section aria-labelledby="create-heading" className="mt-6 border border-border bg-card p-4 sm:p-6">
+    <section aria-labelledby="create-heading" className="mt-6 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-6">
       <div className="mb-4 flex items-start gap-3">
         <TrendingUp className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         <div>
@@ -186,7 +186,7 @@ function CreatePlan({ onCreated }: { onCreated: (data: InvestmentData) => void }
       </div>
       <form className="flex flex-col gap-4" onSubmit={(event) => void submit(event)} noValidate>
         <PlanFields values={values} errors={errors} onChange={setValues} />
-        {failure ? <p className="border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive" role="alert">{failure}</p> : null}
+        {failure ? <p className="rounded-2xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive" role="alert">{failure}</p> : null}
         <div className="flex justify-end border-t border-border pt-4">
           <Button type="submit" disabled={saving}>{saving ? 'Criando…' : 'Criar plano'}</Button>
         </div>
@@ -219,7 +219,7 @@ function ScenarioCard({ scenario, surplus, maxYears, values, errors, onChange }:
     onChange({ ...values, scenarios: { ...values.scenarios, [label]: { ...row, [field]: event.target.value } } });
   const verdict = scenarioVerdict(label, feasible);
   return (
-    <article className="flex min-w-0 flex-col gap-4 border-t-2 border-foreground pt-3" aria-labelledby={`scenario-${label}`}>
+    <article className="flex min-w-0 flex-col gap-4 border-t border-border/70 pt-3" aria-labelledby={`scenario-${label}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id={`scenario-${label}`} className="text-base font-semibold">{scenarioName(label)}</h3>
         {verdict.mode === 'stamp' ? (
@@ -252,7 +252,7 @@ function ScenarioCard({ scenario, surplus, maxYears, values, errors, onChange }:
 
       <div className="flex flex-col gap-1 text-sm">
         <p className="text-muted-foreground">Aporte mensal necessário para chegar em</p>
-        <ul className="flex flex-col divide-y divide-border border border-border">
+        <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border/70">
           {scenario.result.requiredByHorizon.map((item) => (
             <li key={item.years} className="flex items-baseline justify-between gap-3 px-3 py-1.5">
               <span>{item.years} anos</span>
@@ -264,8 +264,8 @@ function ScenarioCard({ scenario, surplus, maxYears, values, errors, onChange }:
       <FeasibilityLine scenario={scenario} surplus={surplus} />
       <p className="text-xs text-muted-foreground">{feasibleText(scenario.result.feasible, maxYears)}</p>
 
-      <section aria-label="Renda passiva" className="flex flex-col gap-0.5 border-t-2 border-foreground pt-2">
-        <h4 className="text-xs font-semibold uppercase tracking-widest">Renda passiva</h4>
+      <section aria-label="Renda passiva" className="flex flex-col gap-0.5 border-t border-border/70 pt-2">
+        <h4 className="text-xs font-semibold tracking-normal">Renda passiva</h4>
         <span className="text-xs text-muted-foreground">Por mês em {maxYears} anos, com o aporte atual</span>
         <span className="num whitespace-nowrap text-xl font-semibold"><Money value={scenario.result.projectedIncomeWithCurrentPlanCents} sign="never" /></span>
       </section>
@@ -343,12 +343,12 @@ export function InvestmentScreen({ initial }: { initial: InvestmentData }) {
       ) : (
         <form className="mt-6 flex flex-col gap-6" onSubmit={(event) => void save(event)} noValidate>
           {confirmation ? (
-            <p className="border border-success/50 bg-success-soft px-3 py-2 text-sm font-medium text-success" role="status">
+            <p className="rounded-2xl border border-success/50 bg-success-soft px-3 py-2 text-sm font-medium text-success" role="status">
               {confirmation}
             </p>
           ) : null}
 
-          <section aria-labelledby="plan-heading" className="border border-border bg-card p-4 sm:p-6">
+          <section aria-labelledby="plan-heading" className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-6">
             <h2 id="plan-heading" className="mb-4 font-semibold">Seu plano</h2>
             <PlanFields values={values} errors={errors} onChange={setValues} />
           </section>
@@ -361,7 +361,7 @@ export function InvestmentScreen({ initial }: { initial: InvestmentData }) {
               </p>
             </div>
             {dirty ? (
-              <p className="border border-warning/50 bg-warning-soft px-3 py-2 text-sm text-warning" role="status">
+              <p className="rounded-2xl border border-warning/30 bg-warning-soft px-3.5 py-2.5 text-sm text-warning" role="status">
                 Você alterou o plano. Os resultados abaixo ainda são os da versão salva: salve para recalcular.
               </p>
             ) : null}
@@ -373,14 +373,14 @@ export function InvestmentScreen({ initial }: { initial: InvestmentData }) {
             </div>
           </section>
 
-          {failure ? <p className="border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive" role="alert">{failure}</p> : null}
+          {failure ? <p className="rounded-2xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive" role="alert">{failure}</p> : null}
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
             {idleHint ? <p className="text-sm text-muted-foreground sm:mr-2">{idleHint}</p> : null}
             <Button variant="outline" disabled={!dirty || saving} onClick={() => saved !== null && (setValues(saved), setErrors({}))}>Descartar alterações</Button>
             <Button type="submit" disabled={!dirty || saving}>{saving ? 'Salvando…' : 'Salvar e recalcular'}</Button>
           </div>
 
-          <section aria-labelledby="curves-heading" className="border border-border bg-card p-4 sm:p-6">
+          <section aria-labelledby="curves-heading" className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-6">
             <h2 id="curves-heading" className="font-semibold">Como o patrimônio cresce</h2>
             <p className="mb-3 text-sm text-muted-foreground">
               Patrimônio acumulado nos próximos {maxYears} anos, mantendo o aporte planejado, em R$ de hoje.

@@ -27,7 +27,7 @@ export function SeloLegend({ estados }: SeloLegendProps) {
           <li key={entry.label} className="inline-flex items-center gap-1.5">
             <span
               aria-hidden="true"
-              className="flex h-5 w-5 items-center justify-center border border-foreground/40 bg-foreground font-semibold text-background"
+              className="flex h-5 w-5 items-center justify-center rounded-full border border-foreground/30 bg-foreground font-semibold text-background"
             >
               {entry.letter}
             </span>
