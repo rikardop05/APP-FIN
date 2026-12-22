@@ -38,14 +38,23 @@ import { cents, type Cents } from '@/lib/money';
  * não existe. Dentro da janela o oposto vale (a fatura entra por
  * `statementsDue`), e a fronteira é o dia 1: não há dupla contagem nem lacuna.
  *
- * Só conta movimento a partir de `accounts.opening_date`, inclusive: o saldo
- * informado é o de INÍCIO desse dia (decisão do Ricardo, 2026-10-02), então o
- * movimento do próprio dia não está nele e entra. Um `opening_date` futuro não
- * soma movimento nenhum à abertura (o filtro `< dia 1` o descarta).
- * A MESMA regra vale para as linhas de CONTA da janela: movimento anterior ao
- * `opening_date` da própria conta fica fora (cada conta com a sua data), senão o
- * dinheiro já contido no saldo informado contaria duas vezes. Linha de cartão não
- * tem conta aqui: segue pelo `cash_date` da fatura, fora desta regra.
+ * Só conta movimento a partir de `accounts.opening_date`, inclusive, para o saldo
+ * de abertura: o saldo informado é o de INÍCIO desse dia (decisão do Ricardo,
+ * 2026-10-02), então o movimento do próprio dia não está nele e entra. Um
+ * `opening_date` futuro não soma movimento nenhum à abertura (o filtro `< dia 1`
+ * o descarta).
+ *
+ * Dentro da janela, a regra é a do fluxo do mês, não a do saldo de abertura:
+ * todo movimento de conta com dia de caixa em `[dia 1, dia 1 do mês seguinte)`
+ * entra, inclusive os anteriores a um `opening_date` que caia no meio do mês —
+ * senão uma renda recorrente/planejada no começo do mês (ex.: salário do dia 4
+ * numa conta aberta dia 14) desaparece do Fluxo e o mês fecha negativo mesmo
+ * aparecendo em "Receitas" do Painel. Quando o `opening_date` é posterior ao
+ * dia 1, a abertura devolve os movimentos `posted` de conta do intervalo
+ * `[dia 1, opening_date)` (só os tipos que a janela inclui): assim o saldo no
+ * `opening_date` continua sendo exatamente o informado, sem contar o mês duas
+ * vezes. Movimentos de transferência/pagamento de fatura continuam fora dos dois
+ * lados (RC-03).
  */
 
 /** Tipos de linha que alguma ponta do motor consome. `transfer` e pagamento de fatura NÃO entram na janela (RC-03). */
@@ -95,7 +104,7 @@ export async function getCashflowData(
   const windowEnd = competenceStart(addCompetence(fromCompetence, months));
   const cashDay = sql`coalesce(${transactions.cashDate}, ${transactions.occurredOn})`;
 
-  const [baseAgg, movementAgg, windowRows, plannedAgg, withoutCashDateAgg] =
+  const [baseAgg, movementAgg, rollbackAgg, windowRows, plannedAgg, withoutCashDateAgg] =
     await Promise.all([
       db
         .select({ total: sql<string>`coalesce(sum(${accounts.openingBalanceCents}), 0)` })
@@ -113,6 +122,25 @@ export async function getCashflowData(
             eq(transactions.status, 'posted'),
             sql`${cashDay} >= ${accounts.openingDate}`,
             sql`${cashDay} < ${windowStart}::date`,
+          ),
+        ),
+      // Contas com `opening_date` dentro da janela: o saldo informado é o do
+      // início do `opening_date`; para projetar desde o dia 1 devolvemos os
+      // movimentos posted do mês que antecedem a abertura (os mesmos tipos que a
+      // janela inclui abaixo), evitando contar esse trecho duas vezes.
+      db
+        .select({ total: sql<string>`coalesce(sum(${transactions.amountCents}), 0)` })
+        .from(transactions)
+        .innerJoin(accounts, eq(accounts.id, transactions.accountId))
+        .where(
+          and(
+            eq(transactions.householdId, householdId),
+            eq(accounts.householdId, householdId),
+            eq(accounts.active, true),
+            eq(transactions.status, 'posted'),
+            inArray(transactions.kind, [...WINDOW_KINDS]),
+            sql`${cashDay} >= ${windowStart}::date`,
+            sql`${cashDay} < ${accounts.openingDate}`,
           ),
         ),
       db
@@ -139,9 +167,9 @@ export async function getCashflowData(
             or(
               and(
                 isNotNull(transactions.accountId),
-                // O saldo informado é de INÍCIO de `opening_date`: o que é anterior
-                // já está dentro dele e não entra de novo (mesma regra da abertura).
-                sql`${cashDay} >= ${accounts.openingDate}`,
+                // Janela de caixa é o mês corrente em diante: todo movimento de
+                // conta no intervalo entra, mesmo antes do `opening_date` se a
+                // conta foi aberta no meio do mês (ver o cabeçalho).
                 sql`${cashDay} >= ${windowStart}::date`,
                 sql`${cashDay} < ${windowEnd}::date`,
               ),
@@ -179,7 +207,9 @@ export async function getCashflowData(
     ]);
 
   const openingBalanceCents = safeCents(
-    safeCents(baseAgg[0]?.total) + safeCents(movementAgg[0]?.total),
+    safeCents(baseAgg[0]?.total) +
+      safeCents(movementAgg[0]?.total) -
+      safeCents(rollbackAgg[0]?.total),
   );
 
   const rows: CashflowRow[] = windowRows.map((row) => {
