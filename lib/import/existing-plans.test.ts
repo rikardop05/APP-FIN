@@ -313,6 +313,35 @@ describe('buildImportPreview — plano existente', () => {
       existingPlans: banco.plans,
     });
     expect(preview.rows[0]?.installment).toEqual({ current: 4, total: 10 });
+    expect(preview.rows[0]?.matchesExistingPlan).toBe(true);
     expect(preview.summary.installmentPlansDetected).toBe(0);
+  });
+
+  it('linha de compra nova (sem plano existente) nao e marcada como parcela ja prevista', () => {
+    const preview = buildImportPreview({
+      parse: {
+        rows: [
+          {
+            occurredOn: '2026-10-05',
+            rawDescription: 'MAGAZINE SINTETICA 01/10',
+            amountCents: cents(-30000),
+            fitId: null,
+            installment: { current: 1, total: 10 },
+          },
+        ],
+        diagnostics: [],
+        reportedTotalCents: null,
+      },
+      sourceId: SOURCE_ID,
+      sourceKind: 'credit_card',
+      cardCycle: CARD,
+      rules: [],
+      existingHashes: new Set<string>(),
+      today: '2026-10-08',
+      statementCompetence: '2026-10',
+      existingPlans: banco.plans,
+    });
+    expect(preview.rows[0]?.matchesExistingPlan).toBe(false);
+    expect(preview.summary.installmentPlansDetected).toBe(1);
   });
 });

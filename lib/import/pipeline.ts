@@ -126,6 +126,12 @@ export interface ImportPreviewRow {
   dedupeHash: string | null;
   suggestedCategoryId: string | null;
   suggestedMemberId: string | null;
+  /**
+   * A linha casa com uma parcela FUTURA de um plano ja gravado (fatura
+   * seguinte). Incluir concilia a prevista; deixar de fora mantem a parcela
+   * ligada a esta fatura pelo plano (nao some do total calculado).
+   */
+  matchesExistingPlan: boolean;
   state:
     | 'new'
     | 'duplicate'
@@ -419,7 +425,7 @@ function planKey(description: string, total: number): string {
 export function buildImportPreview(
   input: BuildImportPreviewInput,
 ): ImportPreview {
-  const rows: ImportPreviewRow[] = input.parse.rows.map((row, index) => {
+  const baseRows: Omit<ImportPreviewRow, 'matchesExistingPlan'>[] = input.parse.rows.map((row, index) => {
     const { description, installment } = resolveInstallment(row);
     // Linha informativa (decisao 8, R$ 0,00): zero nao e compromisso, entao a
     // parcela impressa ao lado (`ANUIDADE DIFERENCIADA 01/12`) nao conta como
@@ -501,15 +507,16 @@ export function buildImportPreview(
     };
   });
 
-  const notDuplicated = rows.filter((row) => row.state !== 'duplicate');
+  const notDuplicated = baseRows.filter((row) => row.state !== 'duplicate');
 
-  const isInformational = (row: ImportPreviewRow): boolean =>
+  const isInformational = (row: Omit<ImportPreviewRow, 'matchesExistingPlan'>): boolean =>
     input.parse.rows[row.index]?.informational === true;
 
   // Linha de um plano JA GRAVADO (fatura seguinte) nao e plano novo.
   const existingPlans = input.existingPlans ?? [];
   const takenNumbers = new Map<string, Set<number>>();
   const planKeys = new Set<string>();
+  const matchedPlanIndexes = new Set<number>();
   for (const row of notDuplicated) {
     if (row.installment === null || isInformational(row)) continue;
     if (row.amountCents !== null && row.competence !== null) {
@@ -525,6 +532,7 @@ export function buildImportPreview(
         takenNumbers,
       );
       if (existing !== null) {
+        matchedPlanIndexes.add(row.index);
         const taken = takenNumbers.get(existing.id) ?? new Set<number>();
         taken.add(row.installment.current);
         takenNumbers.set(existing.id, taken);
@@ -533,6 +541,11 @@ export function buildImportPreview(
     }
     planKeys.add(planKey(row.description, row.installment.total));
   }
+
+  const rows: ImportPreviewRow[] = baseRows.map((row) => ({
+    ...row,
+    matchesExistingPlan: matchedPlanIndexes.has(row.index),
+  }));
 
   const amounts = notDuplicated
     .map((row) => row.amountCents)

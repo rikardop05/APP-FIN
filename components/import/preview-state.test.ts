@@ -48,6 +48,7 @@ describe('espelho zod aceita o estado informational', () => {
       dedupeHash: null,
       suggestedCategoryId: null,
       suggestedMemberId: null,
+      matchesExistingPlan: false,
       state: 'informational',
       installment: { current: 1, total: 12 },
     };

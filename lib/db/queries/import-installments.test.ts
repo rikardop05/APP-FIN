@@ -165,6 +165,19 @@ describe.skipIf(!process.env.DATABASE_URL)('importação da fatura seguinte de u
       });
       expect(afterSecond.rows.every((r) => r.installmentPlanId === planId)).toBe(true);
 
+      // A fatura de 2026-10 tem UMA linha (a real conciliada): a planned reconciliada nao entra nela.
+      const [secondStatement] = await m.db
+        .select({ id: m.schema.statements.id })
+        .from(m.schema.statements)
+        .where(and(eq(m.schema.statements.creditCardId, s.cardId), eq(m.schema.statements.period, '2026-10')))
+        .limit(1);
+      if (secondStatement === undefined) throw new Error('Fatura de 2026-10 não foi criada.');
+      const statementRows = await m.db
+        .select({ status: m.schema.transactions.status, amountCents: m.schema.transactions.amountCents })
+        .from(m.schema.transactions)
+        .where(eq(m.schema.transactions.statementId, secondStatement.id));
+      expect(statementRows).toEqual([{ status: 'posted', amountCents: -25_000 }]);
+
       // Mes nao contado em dobro: em 2026-10 conta so a real (-250,00).
       const counted = await m.db
         .select({ amountCents: m.schema.transactions.amountCents })
@@ -220,6 +233,107 @@ describe.skipIf(!process.env.DATABASE_URL)('importação da fatura seguinte de u
       expect(again.rows.map((r) => [r.installmentNumber, r.status])).toEqual(
         complete.rows.map((r) => [r.installmentNumber, r.status]),
       );
+    } finally {
+      await m.db.delete(m.schema.households).where(eq(m.schema.households.id, s.householdId));
+    }
+  });
+
+  it('fatura seguinte SEM incluir a parcela: a prevista fica ligada à fatura, o total confere, paga parcial/desfaz', async () => {
+    const m = await modules();
+    const [statements, cards, commitment] = await Promise.all([
+      import('./statements'),
+      import('./cards'),
+      import('@/lib/finance/commitment'),
+    ]);
+    const s = await seed(m);
+    try {
+      await m.imports.commitImport(s.householdId, invoice(s.cardId, 2, '2026-09', 'a'.repeat(64)));
+      const afterFirst = await snapshot(m, s.householdId);
+      const planId = afterFirst.plans[0]?.id;
+      const planned3 = afterFirst.rows.find((r) => r.installmentNumber === 3);
+
+      const baseSecond = invoice(s.cardId, 3, '2026-10', 'b'.repeat(64));
+      const [onlyRow] = baseSecond.confirmedRows;
+      if (onlyRow === undefined) throw new Error('Fixture sem linha.');
+      const secondInput = {
+        ...baseSecond,
+        reportedTotalCents: cents(-25_000),
+        confirmedRows: [{ ...onlyRow, include: false }],
+      };
+      const second = await m.imports.commitImport(s.householdId, secondInput);
+
+      const [statement] = await m.db
+        .select({ id: m.schema.statements.id })
+        .from(m.schema.statements)
+        .where(
+          and(
+            eq(m.schema.statements.creditCardId, s.cardId),
+            eq(m.schema.statements.period, '2026-10'),
+          ),
+        )
+        .limit(1);
+      if (statement === undefined) throw new Error('Fatura de 2026-10 não foi criada.');
+      expect(second.transactions).toEqual([]);
+
+      const afterSecond = await snapshot(m, s.householdId);
+      const plannedAfter = afterSecond.rows.find((r) => r.id === planned3?.id);
+      expect(plannedAfter).toMatchObject({ status: 'planned', installmentPlanId: planId });
+      const plannedRows = await m.db
+        .select({
+          id: m.schema.transactions.id,
+          installmentNumber: m.schema.transactions.installmentNumber,
+          status: m.schema.transactions.status,
+          statementId: m.schema.transactions.statementId,
+        })
+        .from(m.schema.transactions)
+        .where(eq(m.schema.transactions.householdId, s.householdId));
+      expect(plannedRows.find((r) => r.id === planned3?.id)?.statementId).toBe(statement.id);
+      expect(plannedRows.find((r) => r.installmentNumber === 4)?.statementId).toBeNull();
+
+      const listed = await cards.listCards(s.householdId);
+      const statementItem = listed.find((card) => card.id === s.cardId)?.statements.find((item) => item.period === '2026-10');
+      expect(statementItem).toMatchObject({
+        computedTotalCents: -25_000,
+        differenceCents: 0,
+        status: 'open',
+      });
+
+      // Pagamento parcial: o saldo devedor sai do comprometido, não o valor inteiro.
+      await statements.setStatementStatus(s.householdId, statement.id, 'paid', 10_000);
+      const paidItem = (await cards.listCards(s.householdId))
+        .find((card) => card.id === s.cardId)
+        ?.statements.find((item) => item.period === '2026-10');
+      expect(paidItem).toMatchObject({
+        computedTotalCents: -25_000,
+        paidCents: 10_000,
+        pendingCents: 15_000,
+        remainingCents: 15_000,
+      });
+      const commitmentRows = await (await import('./dashboard')).listCommitmentTransactions(s.householdId, '2026-10', 2);
+      const result = commitment.futureCommitment({
+        fromCompetence: '2026-10',
+        months: 1,
+        cards: [],
+        transactions: commitmentRows,
+      });
+      // 2026-10 parcial: resta 15.000 (a fatura de 2026-09 ainda aberta entra como vencida, fora deste mês).
+      expect(result.byCompetence[0]).toMatchObject({ competence: '2026-10', totalCents: -15_000 });
+
+      // Desfazer o lote desliga a prevista da fatura e apaga a fatura criada por ele.
+      await m.imports.revertImport(s.householdId, second.batchId);
+      const afterRevert = await snapshot(m, s.householdId);
+      expect(afterRevert).toEqual(afterFirst);
+      expect(afterRevert.rows.find((r) => r.id === planned3?.id)?.status).toBe('planned');
+      const remaining = await m.db
+        .select({ id: m.schema.transactions.id, statementId: m.schema.transactions.statementId })
+        .from(m.schema.transactions)
+        .where(eq(m.schema.transactions.householdId, s.householdId));
+      expect(remaining.find((r) => r.id === planned3?.id)?.statementId).toBeNull();
+      const remainingStatements = await m.db
+        .select({ id: m.schema.statements.id })
+        .from(m.schema.statements)
+        .where(and(eq(m.schema.statements.creditCardId, s.cardId), eq(m.schema.statements.period, '2026-10')));
+      expect(remainingStatements).toEqual([]);
     } finally {
       await m.db.delete(m.schema.households).where(eq(m.schema.households.id, s.householdId));
     }

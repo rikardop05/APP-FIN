@@ -93,6 +93,7 @@ const previewRowSchema = z.object({
   dedupeHash: z.string().nullable(),
   suggestedCategoryId: nullableUuidSchema,
   suggestedMemberId: nullableUuidSchema,
+  matchesExistingPlan: z.boolean(),
   state: z.enum([
     'new',
     'duplicate',
