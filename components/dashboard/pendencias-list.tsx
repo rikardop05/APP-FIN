@@ -181,11 +181,9 @@ export function PendenciasList({
                 Abrir só os sem categoria em Lançamentos →
               </Link>
             </p>
-            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
+            <ul className="flex flex-col divide-y divide-border/60 rounded-2xl border border-border/60 px-4">
               {uncategorizedItems.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-center justify-between gap-2 py-2"
+                <li key={item.id} className="flex items-center justify-between gap-2 py-3"
                 >
                   <div className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium text-foreground">
@@ -223,9 +221,9 @@ export function PendenciasList({
               Fatura que já fechou e ainda não está aqui. Sem ela, a despesa do mês e o comprometido nos cartões
               ficam abaixo do real.
             </p>
-            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
+            <ul className="flex flex-col divide-y divide-border/60 rounded-2xl border border-border/60 px-4">
               {missingStatements.map((item) => (
-                <li key={`${item.creditCardId}-${item.competence}`} className="flex items-center gap-2 py-2">
+                <li key={`${item.creditCardId}-${item.competence}`} className="flex items-center gap-2 py-3">
                   <AlertCircle className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
                   <div className="flex min-w-0 flex-col">
                     <span className="text-sm font-medium text-foreground">
@@ -261,11 +259,11 @@ export function PendenciasList({
             <p className="text-sm text-muted-foreground">
               Total somado pelos lançamentos é diferente do total informado na fatura.
             </p>
-            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
+            <ul className="flex flex-col divide-y divide-border/60 rounded-2xl border border-border/60 px-4">
               {divergentStatements.map((item) => (
                 <li
                   key={item.statementId}
-                  className="flex items-center justify-between gap-2 py-2"
+                  className="flex items-center justify-between gap-2 py-3"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <AlertCircle className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
@@ -301,11 +299,11 @@ export function PendenciasList({
             <p className="text-sm text-muted-foreground">
               {OVER_BUDGET_INTRO}
             </p>
-            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
+            <ul className="flex flex-col divide-y divide-border/60 rounded-2xl border border-border/60 px-4">
               {overBudgetItems.map((item) => (
                 <li
                   key={item.categoryId}
-                  className="flex items-center justify-between gap-2 py-2"
+                  className="flex items-center justify-between gap-2 py-3"
                 >
                   <div className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium text-foreground">{item.categoryName}</span>
@@ -352,11 +350,9 @@ export function PendenciasList({
               Previsões cuja data já passou. Ainda não conferimos isso sozinhos com o que você importou: se já pagou e
               importou, a linha continua aqui.
             </p>
-            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
+            <ul className="flex flex-col divide-y divide-border/60 rounded-2xl border border-border/60 px-4">
               {overdueRecurring.items.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-center justify-between gap-2 py-2"
+                <li key={item.id} className="flex items-center justify-between gap-2 py-3"
                 >
                   <div className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium text-foreground">{item.description}</span>

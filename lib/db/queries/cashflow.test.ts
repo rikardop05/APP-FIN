@@ -122,7 +122,7 @@ describe.skipIf(process.env.DATABASE_URL === undefined)(
       }
     });
 
-    it('janela: movimento de conta anterior ao opening_date DA PRÓPRIA conta fica fora; no dia entra', async () => {
+    it('janela inclui movimento do mês anterior ao opening_date e a abertura devolve só o que a janela inclui', async () => {
       const [{ db }, schema, { getCashflowData }] = await Promise.all([
         import('@/lib/db'),
         import('@/lib/db/schema'),
@@ -151,11 +151,12 @@ describe.skipIf(process.env.DATABASE_URL === undefined)(
 
         const base = { householdId, rawDescription: '', description: 'x' } as const;
         await db.insert(transactions).values([
-          // A, dia 01/10 (< opening_date de A): já está no saldo informado → fora.
+          // A, dia 01/10 (< opening_date de A): entra na janela; a abertura devolve
+          // esse posted (+740.000) para o saldo no opening_date seguir em 740.000.
           { ...base, accountId: a.id, occurredOn: '2026-10-01', competence: '2026-10', cashDate: '2026-10-01', amountCents: 740_000, kind: 'income', status: 'posted' },
           // A, dia 04/10 (= opening_date): entra.
           { ...base, accountId: a.id, occurredOn: '2026-10-04', competence: '2026-10', cashDate: '2026-10-04', amountCents: -1_000, kind: 'expense', status: 'posted' },
-          // A, planned antes do opening_date: também é movimento anterior → fora.
+          // A, planned antes do opening_date: entra no fluxo do mês (não está na abertura).
           { ...base, accountId: a.id, occurredOn: '2026-10-02', competence: '2026-10', cashDate: '2026-10-02', amountCents: -2_000, kind: 'expense', status: 'planned' },
           // B, mesmo dia 01/10 (opening_date de B é janeiro): entra.
           { ...base, accountId: b.id, occurredOn: '2026-10-01', competence: '2026-10', cashDate: '2026-10-01', amountCents: -3_000, kind: 'expense', status: 'posted' },
@@ -163,9 +164,16 @@ describe.skipIf(process.env.DATABASE_URL === undefined)(
 
         const result = await getCashflowData(householdId, '2026-10-10', 12);
 
-        expect(result.openingBalanceCents).toBe(750_000);
+        // 750.000 (aberturas informadas) − 740.000 (posted de A antes do opening_date,
+        // devolvido para a janela incluir o mesmo trecho) = 10.000.
+        expect(result.openingBalanceCents).toBe(10_000);
         const summary = result.rows.map((r) => `${r.cashDate} ${String(r.amountCents)}`).sort();
-        expect(summary).toEqual(['2026-10-01 -3000', '2026-10-04 -1000']);
+        expect(summary).toEqual([
+          '2026-10-01 -3000',
+          '2026-10-01 740000',
+          '2026-10-02 -2000',
+          '2026-10-04 -1000',
+        ]);
       } catch (error) {
         try {
           await db.delete(households).where(eq(households.id, householdId));

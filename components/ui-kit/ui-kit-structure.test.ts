@@ -280,4 +280,12 @@ describe('fixes da revisão final: details, Metas, Fluxo, Investimentos, Lançam
     expect(list).toContain('commonMarks(group.rows)');
     expect(list).toContain('!shared.some((item) => item.label === label)');
   });
+
+  it('cards de resumo empilham a nota em coluna, sem basis-full sobrepondo as colunas', () => {
+    for (const file of ['components/dashboard/required-income-card.tsx', 'components/dashboard/month-summary.tsx']) {
+      const text = read(file);
+      expect(text, file).toContain('flex min-w-0 flex-col');
+      expect(text, file).not.toContain('basis-full');
+    }
+  });
 });

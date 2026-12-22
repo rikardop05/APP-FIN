@@ -108,12 +108,18 @@ describe.skipIf(process.env.DATABASE_URL === undefined)('listAccountsWithBalance
       // 234.000 + 70.000 + 7.000 = 311.000
       expect(today.totalBalanceCents).toBe(311_000);
 
-      // Corte no último dia do mês anterior = ponto de partida do Fluxo (`< dia 1`).
-      // A: 100.000 − 10.000 − 5.000 − 30.000 = 55.000; B: 50.000; C: 7.000 → 112.000.
+      // Corte no último dia do mês anterior (`listAccountsWithBalance`): A 55.000 + B 50.000 + C 7.000 = 112.000.
       const atMonthStart = await listAccountsWithBalance(householdId, '2026-09-30');
-      const cashflow = await getCashflowData(householdId, '2026-10-10', 12);
       expect(atMonthStart.totalBalanceCents).toBe(112_000);
-      expect(cashflow.openingBalanceCents).toBe(atMonthStart.totalBalanceCents);
+
+      // A abertura do Fluxo é o saldo do dia 1, não o da data de abertura de cada conta:
+      // a conta B (aberta em 05/10) tinha +9.999 em 04/10, então a abertura em 01/10 devolve
+      // −9.999; a conta C (aberta em 01/12) tinha −300 em 02/10, então devolve +300.
+      // Esses movimentos entram na janela de outubro, casando o Fluxo com Receitas/Despesas.
+      const cashflow = await getCashflowData(householdId, '2026-10-10', 12);
+      expect(cashflow.openingBalanceCents).toBe(102_301);
+      expect(cashflow.rows.some((row) => row.amountCents === 9_999 && row.cashDate === '2026-10-04')).toBe(true);
+      expect(cashflow.rows.some((row) => row.amountCents === -300 && row.cashDate === '2026-10-02')).toBe(true);
 
       // Outro household não enxerga nada.
       const other = await listAccountsWithBalance('00000000-0000-4000-8000-000000000000', '2026-10-10');
