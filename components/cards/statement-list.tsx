@@ -26,9 +26,9 @@ const statusLabel: Record<StatementRecord['status'], string> = {
   paid: 'Paga',
 };
 
-/** Canhoto dentro do card do cartão não vira caixa (card dentro de card): só a régua de cima. */
-const FLAT = 'border-0 border-t border-border';
-const FLAT_PRESO = 'border-0 border-t border-dashed border-input';
+/** Canhotos de fatura dentro do cartão do cartão já são cartões arredondados próprios. */
+const FLAT = 'rounded-2xl border border-border/60 shadow-sm';
+const FLAT_PRESO = 'rounded-2xl border border-dashed border-input/60 bg-card/60 shadow-none';
 
 /** Quantos canhotos presos mostrar por cartão. */
 const STUB_LIMIT = 4;
@@ -71,7 +71,7 @@ export function StatementList({ statements, cycle, today, futureStubs = [], card
   return (
     <>
       {warnings.length > 0 ? (
-        <div className="mb-3 border border-warning/50 bg-warning-soft px-3 py-2 text-sm text-warning" role="status">
+        <div className="mb-3 rounded-2xl border border-warning/30 bg-warning-soft px-3.5 py-2.5 text-sm text-warning" role="status">
           <p className="font-medium">Vencimento diferente do ciclo atual do cartão</p>
           <ul className="mt-1 flex flex-col gap-1">
             {warnings.map((warning) => (
@@ -80,7 +80,7 @@ export function StatementList({ statements, cycle, today, futureStubs = [], card
           </ul>
         </div>
       ) : null}
-      <ul className="flex flex-col" aria-label="Faturas">
+      <ul className="flex flex-col gap-2" aria-label="Faturas">
         {statements.map((statement) => (
           <StatementCanhoto
             key={statement.id}
@@ -96,7 +96,7 @@ export function StatementList({ statements, cycle, today, futureStubs = [], card
         <div className="mt-3 flex flex-col gap-2">
           <Picote />
           <h5 className="text-sm font-medium text-foreground">Ainda presos</h5>
-          <ul className="flex flex-col" aria-label="Faturas dos próximos meses">
+          <ul className="flex flex-col gap-2" aria-label="Faturas dos próximos meses">
             {shownStubs.map((stub) => (
               <Canhoto
                 as="li"

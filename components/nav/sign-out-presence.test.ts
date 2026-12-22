@@ -58,9 +58,10 @@ describe('Sair na barra lateral (desktop)', () => {
 
   it('a barra fica presa à altura da janela e rola por dentro: o Sair não some em página longa', () => {
     const navTag = /<nav[^>]*className="([^"]*)"/s.exec(sidebar)?.[1] ?? '';
-    for (const token of ['md:sticky', 'md:top-0', 'md:h-screen', 'md:overflow-y-auto']) {
+    for (const token of ['md:sticky', 'md:top-0', 'md:h-screen', 'md:flex-col']) {
       expect(navTag, token).toContain(token);
     }
+    expect(sidebar).toContain('overflow-y-auto');
   });
 
   it('o Sair fica no rodapé da barra (mt-auto), depois dos itens de navegação', () => {
@@ -83,9 +84,9 @@ describe('Sair no celular (390 px)', () => {
     expect(panelTag).toContain('overflow-y-auto');
   });
 
-  it('o botão aparece o tempo todo na barra inferior? não: fica atrás do "Mais", e "Mais" é fixo em toda página', () => {
-    // A barra inferior é `fixed` e renderizada pelo layout de todas as páginas; o "Mais" abre o painel.
-    expect(bottom).toContain('fixed inset-x-0 bottom-0');
+  it('o botão aparece o tempo todo na barra inferior? não: fica atrás do "Mais", e "Mais" flutua fixo em toda página', () => {
+    // A barra inferior flutuante é `fixed` e renderizada pelo layout de todas as páginas; o "Mais" abre o painel.
+    expect(bottom).toContain('fixed inset-x-3');
     expect(bottom).toContain('md:hidden');
   });
 });

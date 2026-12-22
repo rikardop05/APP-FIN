@@ -110,7 +110,7 @@ function ArchiveConfirmDialog({
   }, []);
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/20 p-0 sm:items-center sm:p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onCancel(); }}>
-      <div className="max-h-[90vh] w-full overflow-y-auto border border-border bg-background p-4 shadow-lg sm:max-w-xl sm:p-6" role="dialog" aria-modal="true" aria-labelledby="archive-dialog-title">
+      <div className="max-h-[90vh] w-full overflow-y-auto rounded-3xl border border-border/70 bg-card shadow-float p-4 shadow-float sm:max-w-xl sm:p-6" role="dialog" aria-modal="true" aria-labelledby="archive-dialog-title">
         <h2 id="archive-dialog-title" className="text-lg font-semibold">
           Desativar {kindNoun} &ldquo;{target.name}&rdquo;?
         </h2>
@@ -323,7 +323,7 @@ export function CartoesScreen({ today, commitmentMonths, commitmentTransactions 
       />
 
       {error ? (
-        <div role="alert" className="flex flex-col gap-3 border border-destructive/50 bg-destructive-soft px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between">
+        <div role="alert" className="flex flex-col gap-3 rounded-2xl border border-destructive/30 bg-destructive-soft px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between">
           <span>{error}</span>
           <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
             Tentar novamente
@@ -356,7 +356,7 @@ export function CartoesScreen({ today, commitmentMonths, commitmentTransactions 
             ) : (
               <>
               {totalBalanceCents !== null ? (
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border border-border bg-card px-4 py-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-2xl border border-border/70 bg-card shadow-card px-4 py-3">
                   <div>
                     <p className="text-sm font-medium">Em conta hoje</p>
                     <p className="text-xs text-muted-foreground">
@@ -368,7 +368,7 @@ export function CartoesScreen({ today, commitmentMonths, commitmentTransactions 
               ) : null}
               <div className="grid gap-3 sm:grid-cols-2">
                 {accounts.map((account) => (
-                  <article key={account.id} className="border border-border bg-card p-4">
+                  <article key={account.id} className="rounded-2xl border border-border/70 bg-card shadow-card p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-start gap-3">
                         <Landmark className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -421,7 +421,7 @@ export function CartoesScreen({ today, commitmentMonths, commitmentTransactions 
             ) : (
               <div className="flex flex-col gap-4">
                 {cards.map((card) => (
-                  <article key={card.id} className="border border-border bg-card p-4 sm:p-5">
+                  <article key={card.id} className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-start gap-3">
                         <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -499,7 +499,7 @@ export function CartoesScreen({ today, commitmentMonths, commitmentTransactions 
 
       {dialog ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/20 p-0 sm:items-center sm:p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setDialog(null); }}>
-          <div className="max-h-[90vh] w-full overflow-y-auto border border-border bg-background p-4 shadow-lg sm:max-w-2xl sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cartoes-dialog-title">
+          <div className="max-h-[90vh] w-full overflow-y-auto rounded-3xl border border-border/70 bg-card shadow-float p-4 shadow-float sm:max-w-2xl sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cartoes-dialog-title">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <h2 id="cartoes-dialog-title" className="text-lg font-semibold">

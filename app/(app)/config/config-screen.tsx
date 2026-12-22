@@ -335,7 +335,7 @@ export function ConfigScreen() {
       {error ? (
         <div
           role="alert"
-          className="mt-4 flex flex-col gap-3 border border-destructive/50 bg-destructive-soft px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"
+          className="mt-4 flex flex-col gap-3 rounded-2xl border border-destructive/30 bg-destructive-soft px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"
         >
           <span>{error}</span>
           <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
@@ -370,8 +370,8 @@ export function ConfigScreen() {
                       id={`tab-${section.id}`}
                       className={
                         selected
-                          ? 'inline-flex min-h-11 items-center bg-primary px-3 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9'
-                          : 'inline-flex min-h-11 items-center border border-border bg-card px-3 text-sm font-medium text-foreground hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9'
+                          ? 'inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9'
+                          : 'inline-flex min-h-11 items-center rounded-full border border-border/70 bg-card px-4 text-sm font-medium text-foreground shadow-sm hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9'
                       }
                     >
                       {section.label}
@@ -410,7 +410,7 @@ export function ConfigScreen() {
             ) : (
               <ul className="flex flex-col gap-3">
                 {categories.map((root) => (
-                  <li key={root.id} className="border border-border bg-card p-4">
+                  <li key={root.id} className="rounded-2xl border border-border/70 bg-card shadow-card p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h3 className="flex items-center gap-2 font-medium">
@@ -547,7 +547,7 @@ export function ConfigScreen() {
                 {rules.map((rule, index) => (
                   <li
                     key={rule.id}
-                    className="border border-border bg-card p-4"
+                    className="rounded-2xl border border-border/70 bg-card shadow-card p-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="flex min-w-0 items-start gap-3">
@@ -646,7 +646,7 @@ export function ConfigScreen() {
                 {members.map((member) => (
                   <li
                     key={member.id}
-                    className="flex items-center gap-2 border border-border bg-card px-3 py-2 text-sm"
+                    className="flex items-center gap-2 rounded-2xl border border-border/70 bg-card shadow-card px-3 py-2 text-sm"
                   >
                     <Users className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                     {member.name}
@@ -676,7 +676,7 @@ export function ConfigScreen() {
                 action={{ label: 'Tentar novamente', onClick: () => void load() }}
               />
             ) : (
-              <div className="border border-border bg-card p-4">
+              <div className="rounded-2xl border border-border/70 bg-card shadow-card p-4">
                 <SettingsForm initial={settings} busy={saving} onSubmit={(values) => void saveSettings(values)} />
               </div>
             )}
@@ -696,7 +696,7 @@ export function ConfigScreen() {
           }}
         >
           <div
-            className="max-h-[90vh] w-full overflow-y-auto border border-border bg-background p-4 shadow-lg sm:max-w-xl sm:p-6"
+            className="max-h-[90vh] w-full overflow-y-auto rounded-3xl border border-border/70 bg-card shadow-float p-4 shadow-float sm:max-w-xl sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="config-dialog-title"

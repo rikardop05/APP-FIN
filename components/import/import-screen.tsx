@@ -703,7 +703,7 @@ export function ImportScreen({ today }: ImportScreenProps) {
                 }}
                 placeholder="Cole aqui as linhas da fatura ou do extrato…"
                 rows={7}
-                className="w-full resize-y border border-input bg-card px-3 py-2 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+                className="w-full resize-y rounded-2xl border border-border/70 bg-card px-4 py-3 text-base text-foreground shadow-sm outline-none placeholder:text-muted-foreground focus-visible:ring-4 focus-visible:ring-primary/15 sm:text-sm"
               />
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-muted-foreground">O texto fica nesta tela até você confirmar as linhas.</p>

@@ -9,7 +9,7 @@ import { basisPoints } from '@/lib/money';
 
 import type { PassiveIncomeState } from './passive-income';
 
-const SECTION = 'border border-border bg-card p-4 sm:p-5';
+const SECTION = 'rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5';
 
 function Bar({ bp, label }: { bp: number; label: string }) {
   const percent = Math.min(100, Math.max(0, bp / 100));
@@ -20,7 +20,7 @@ function Bar({ bp, label }: { bp: number; label: string }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(percent)}
-      className="h-2 w-full overflow-hidden bg-secondary"
+      className="h-2 w-full overflow-hidden rounded-full bg-secondary"
     >
       <div className={`${BAR_X_CLASS} bg-primary`} style={barScaleStyle(percent, 'x')} />
     </div>
@@ -59,7 +59,7 @@ export function PassiveIncomeCard({ state }: { state: PassiveIncomeState }) {
       <section
         aria-labelledby="dashboard-passive-heading"
         role="alert"
-        className="border border-warning/50 bg-warning-soft p-4 text-sm text-warning sm:p-5"
+        className="rounded-2xl border border-warning/50 bg-warning-soft p-4 text-sm text-warning sm:p-5"
       >
         <h2 id="dashboard-passive-heading" className="mb-1 flex items-center gap-2 text-base font-semibold">
           <AlertTriangle className="h-5 w-5" aria-hidden="true" />

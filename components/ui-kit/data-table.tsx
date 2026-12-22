@@ -103,7 +103,7 @@ export function DataTable<T>({
       <div className="-mx-4 overflow-x-auto sm:mx-0">
         <table className="w-full min-w-[480px] border-collapse text-sm">
           <thead>
-            <tr className="border-b-2 border-foreground text-left text-xs uppercase tracking-wide text-muted-foreground">
+            <tr className="border-b border-border/70 text-left text-xs tracking-normal text-muted-foreground">
               {columns.map((column) => {
                 const active = sort?.columnId === column.id;
                 return (
@@ -182,7 +182,7 @@ export function DataTable<T>({
               type="button"
               onClick={() => setPage((current) => Math.max(0, current - 1))}
               disabled={currentPage === 0}
-              className="inline-flex h-11 items-center border border-input bg-card px-3 disabled:opacity-40 sm:h-8"
+              className="inline-flex h-11 items-center rounded-full border border-border/70 bg-card px-4 text-xs font-semibold hover:bg-secondary/60 disabled:opacity-40 sm:h-9"
             >
               Anterior
             </button>
@@ -196,7 +196,7 @@ export function DataTable<T>({
                 setPage((current) => Math.min(pageCount - 1, current + 1))
               }
               disabled={currentPage >= pageCount - 1}
-              className="inline-flex h-11 items-center border border-input bg-card px-3 disabled:opacity-40 sm:h-8"
+              className="inline-flex h-11 items-center rounded-full border border-border/70 bg-card px-4 text-xs font-semibold hover:bg-secondary/60 disabled:opacity-40 sm:h-9"
             >
               Próxima
             </button>

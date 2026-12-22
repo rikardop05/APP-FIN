@@ -40,7 +40,7 @@ export function MonthSummary({
   essentialShareBp,
 }: MonthSummaryProps) {
   return (
-    <section aria-labelledby="dashboard-month-heading" className="flex flex-col gap-0 border border-border bg-card">
+    <section aria-labelledby="dashboard-month-heading" className="flex flex-col gap-0 rounded-2xl border border-border/70 bg-card shadow-card">
       <h2 id="dashboard-month-heading" className="px-4 pt-4 text-base font-semibold text-foreground sm:px-5 sm:pt-5">
         Resumo de {monthName(competence)}
       </h2>
@@ -57,7 +57,7 @@ export function MonthSummary({
         <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-4 py-3 text-sm text-muted-foreground sm:px-5">
           Mais indicadores
         </summary>
-        <dl className="grid grid-cols-1 divide-y divide-border border-t border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <dl className="rounded-2xl grid grid-cols-1 divide-y divide-border border-t border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           <Item label="Taxa de poupança" note={savingsRateBp === null ? 'Sem receita no mês.' : SAVINGS_RATE_HINT}>
             {savingsRateBp === null ? '—' : <span className="num">{formatBasisPoints(savingsRateBp)}</span>}
           </Item>

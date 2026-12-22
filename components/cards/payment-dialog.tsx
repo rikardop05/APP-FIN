@@ -93,7 +93,7 @@ export function PaymentDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="payment-dialog-title"
-        className="w-full border border-border bg-background p-4 shadow-lg sm:max-w-md sm:p-6"
+        className="w-full rounded-3xl border border-border/70 bg-card shadow-float p-4 shadow-float sm:max-w-md sm:p-6"
       >
         <h2 id="payment-dialog-title" className="text-lg font-semibold">
           Marcar fatura de {periodLabel} como paga

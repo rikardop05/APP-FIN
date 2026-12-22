@@ -196,7 +196,7 @@ function TransactionEditor({ row, options, onSave, onCancel }: EditorProps) {
         </label>
       </div>
       {flipped !== null ? (
-        <p className="border border-border bg-card px-3 py-2 text-sm text-foreground" role="status">
+        <p className="rounded-2xl border border-border/70 bg-card shadow-card px-3 py-2 text-sm text-foreground" role="status">
           <strong className="font-semibold">Atenção: a direção do dinheiro muda.</strong>{' '}
           {flipped === 'to-inflow'
             ? 'Este lançamento era uma saída e vai ser gravado como entrada.'
@@ -293,14 +293,14 @@ export function TransactionList({
 
   return (
     <section aria-label="Lançamentos, do mês atual para os anteriores e depois os futuros" className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 border border-border bg-card px-3 py-1">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 rounded-2xl border border-border/70 bg-card shadow-card px-3 py-1">
         <Checkbox label="Selecionar todos" checked={allSelected} onChange={onToggleAll} />
         <p className="text-xs text-muted-foreground">
           <span className="[@media(pointer:coarse)]:hidden">Clique</span>
           <span className="hidden [@media(pointer:coarse)]:inline">Toque</span> no canhoto para selecionar.{' '}
           <span className="[@media(pointer:coarse)]:hidden">
-            <kbd className="num border border-border bg-card px-1">J</kbd> /{' '}
-            <kbd className="num border border-border bg-card px-1">K</kbd> pulam entre as linhas.
+            <kbd className="num rounded-md border border-border/70 bg-secondary px-1.5 py-0.5">J</kbd> /{' '}
+            <kbd className="num rounded-md border border-border/70 bg-secondary px-1.5 py-0.5">K</kbd> pulam entre as linhas.
           </span>
         </p>
       </div>
@@ -309,7 +309,7 @@ export function TransactionList({
         return (
         <div key={group.competence} className="flex flex-col gap-1.5">
           {/* h2 = só o MÊS (impeccable clarify): nome acessível curto, sem selos dentro do heading. */}
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b-2 border-foreground pb-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border/70 pb-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-semibold first-letter:uppercase">{competenceLong(group.competence)}</h2>
               {shared.map(({ label, count }) => (
@@ -423,7 +423,7 @@ export function TransactionList({
                         </span>
                         {/* Descrição crua do banco (crítica 6.5): marca discreta até a edição resumir. */}
                         {bankText ? (
-                          <span className="shrink-0 border border-border px-1.5 text-foreground">
+                          <span className="shrink-0 rounded-2xl border border-border/70 px-1.5 text-foreground">
                             texto do banco
                             <span className="sr-only">: abra a linha para resumir</span>
                           </span>

@@ -25,9 +25,9 @@ function tokens(block: string): Record<string, string> {
   return out;
 }
 
-// ESCURO é o padrão (`:root`); o claro só por escolha da pessoa (`data-theme="light"`).
-const dark = tokens(blockAfter(':root {'));
-const light = tokens(blockAfter(':root[data-theme="light"] {'));
+// CLARO é o padrão (`:root`); o escuro entra por escolha da pessoa (`data-theme="dark"`).
+const light = tokens(blockAfter(':root {'));
+const dark = tokens(blockAfter(':root[data-theme="dark"] {'));
 
 function hsl(triple: string): [number, number, number] {
   const m = /^(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)% (\d+(?:\.\d+)?)%/.exec(triple);
@@ -71,7 +71,7 @@ const TEXT_PAIRS: Array<[string, string]> = [
   ['sidebar-accent-foreground', 'sidebar-accent'],
 ];
 
-describe('tokens do carnê (globals.css)', () => {
+describe('tokens da Mesa de Planejamento (globals.css)', () => {
   it('o modo escuro define exatamente os mesmos tokens de cor do claro', () => {
     const colorKeys = (t: Record<string, string>) =>
       Object.keys(t).filter((k) => !['radius', 'bottom-nav-h'].includes(k)).sort();
@@ -98,8 +98,9 @@ describe('tokens do carnê (globals.css)', () => {
     expect(contrast(theme.input ?? '', theme.background ?? '')).toBeGreaterThanOrEqual(3);
   });
 
-  it('cantos retos e altura da barra inferior em variável', () => {
-    expect(dark.radius).toBe('0px');
-    expect(dark['bottom-nav-h']).toContain('env(safe-area-inset-bottom)');
+  it('cantos arredondados e altura da barra inferior em variável', () => {
+    expect(light.radius).toBe('1.25rem');
+    expect(dark.radius ?? light.radius).toBe('1.25rem');
+    expect(light['bottom-nav-h']).toContain('env(safe-area-inset-bottom)');
   });
 });

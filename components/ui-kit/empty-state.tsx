@@ -11,12 +11,11 @@ type EmptyStateProps = {
   title: string;
   description?: string;
   icon?: ComponentType<{ className?: string }>;
-  /** Obrigatória: estado vazio nunca aparece sem uma saída (aceite do T-005: "estado vazio com ação primária, nunca tabela vazia sem explicação"). */
   action: EmptyStateAction;
   className?: string;
 };
 
-/** Substitui tabela/lista vazia sem explicação: título, contexto e uma ação primária. */
+/** Estado vazio em cartão arredondado, com ícone em bloco suave e ação clara. */
 export function EmptyState({
   title,
   description,
@@ -27,19 +26,19 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center gap-3 border border-dashed border-input px-4 py-12 text-center',
+        'flex flex-col items-center gap-3 rounded-3xl border border-dashed border-border bg-card/60 px-6 py-14 text-center shadow-sm',
         className,
       )}
     >
       {Icon ? (
-        <Icon className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
+        <span className="rounded-2xl bg-secondary p-3">
+          <Icon className="h-8 w-8 text-primary" aria-hidden="true" />
+        </span>
       ) : null}
-      <div className="flex flex-col gap-1">
-        <h2 className="text-base font-medium text-foreground">{title}</h2>
+      <div className="flex flex-col gap-1.5">
+        <h2 className="text-base font-semibold text-foreground">{title}</h2>
         {description ? (
-          <p className="max-w-sm text-sm text-muted-foreground">
-            {description}
-          </p>
+          <p className="max-w-sm text-sm text-muted-foreground">{description}</p>
         ) : null}
       </div>
       {'onClick' in action ? (
@@ -49,7 +48,7 @@ export function EmptyState({
       ) : (
         <Link
           href={action.href}
-          className="mt-2 inline-flex h-11 items-center justify-center border border-primary bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:h-9"
+          className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 sm:h-10"
         >
           {action.label}
         </Link>

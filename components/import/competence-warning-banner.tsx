@@ -130,7 +130,7 @@ export function CompetenceWarningBanner({
                 </Button>
               </div>
             ) : (
-              <div className="flex flex-col gap-2 border border-border bg-card p-3">
+              <div className="flex flex-col gap-2 rounded-2xl border border-border/70 bg-card shadow-card p-3">
                 <p>
                   Mudar o vencimento de <strong className="font-semibold">{sourceName}</strong> do dia{' '}
                   {mismatch.registeredDueDay} para o dia {mismatch.fix.dueDay}? Isto muda como as próximas faturas deste

@@ -30,7 +30,7 @@ export function RequiredIncomeCard({ required }: RequiredIncomeCardProps) {
   const hasPrevious = previousMonth.expenseCents > 0;
 
   return (
-    <section aria-labelledby="dashboard-required-income-heading" className="flex flex-col gap-0 border border-border bg-card">
+    <section aria-labelledby="dashboard-required-income-heading" className="flex flex-col gap-0 rounded-2xl border border-border/70 bg-card shadow-card">
       <div className="px-4 pt-4 sm:px-5 sm:pt-5">
         <h2 id="dashboard-required-income-heading" className="flex items-center gap-2 text-base font-semibold text-foreground">
           <Target className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
@@ -47,7 +47,7 @@ export function RequiredIncomeCard({ required }: RequiredIncomeCardProps) {
           Ainda não há despesa nos meses fechados para calcular esta meta.
         </p>
       ) : (
-        <dl className="mt-3 grid grid-cols-1 divide-y divide-border border-t border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <dl className="rounded-2xl mt-3 grid grid-cols-1 divide-y divide-border border-t border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           <Item
             label={`Pela média dos últimos ${AVERAGE_WINDOW_MONTHS} meses`}
             note={average === null ? 'Sem despesa nos meses fechados.' : averageNote(average)}

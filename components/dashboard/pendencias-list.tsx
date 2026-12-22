@@ -123,7 +123,7 @@ export function PendenciasList({
       <section
         aria-labelledby="dashboard-pendencias-heading"
         id="pendencias"
-        className="scroll-mt-4 border border-border bg-card p-4 sm:p-5"
+        className="scroll-mt-4 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
       >
         <div className="mb-3">
           <h2 id="dashboard-pendencias-heading" className="flex items-center gap-2 text-base font-semibold text-foreground">
@@ -149,7 +149,7 @@ export function PendenciasList({
     <section
       aria-labelledby="dashboard-pendencias-heading"
       id="pendencias"
-        className="scroll-mt-4 border border-border bg-card p-4 sm:p-5"
+        className="scroll-mt-4 rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5"
     >
       <div className="mb-4">
         <h2 id="dashboard-pendencias-heading" className="flex items-center gap-2 text-base font-semibold text-foreground">
@@ -181,7 +181,7 @@ export function PendenciasList({
                 Abrir só os sem categoria em Lançamentos →
               </Link>
             </p>
-            <ul className="flex flex-col divide-y divide-border border-y border-border">
+            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
               {uncategorizedItems.map((item) => (
                 <li
                   key={item.id}
@@ -223,7 +223,7 @@ export function PendenciasList({
               Fatura que já fechou e ainda não está aqui. Sem ela, a despesa do mês e o comprometido nos cartões
               ficam abaixo do real.
             </p>
-            <ul className="flex flex-col divide-y divide-border border-y border-border">
+            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
               {missingStatements.map((item) => (
                 <li key={`${item.creditCardId}-${item.competence}`} className="flex items-center gap-2 py-2">
                   <AlertCircle className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
@@ -261,7 +261,7 @@ export function PendenciasList({
             <p className="text-sm text-muted-foreground">
               Total somado pelos lançamentos é diferente do total informado na fatura.
             </p>
-            <ul className="flex flex-col divide-y divide-border border-y border-border">
+            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
               {divergentStatements.map((item) => (
                 <li
                   key={item.statementId}
@@ -301,7 +301,7 @@ export function PendenciasList({
             <p className="text-sm text-muted-foreground">
               {OVER_BUDGET_INTRO}
             </p>
-            <ul className="flex flex-col divide-y divide-border border-y border-border">
+            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
               {overBudgetItems.map((item) => (
                 <li
                   key={item.categoryId}
@@ -329,7 +329,7 @@ export function PendenciasList({
         ) : null}
 
         {overBudgetUnavailable ? (
-          <p role="status" className="border border-warning/50 bg-warning-soft px-3 py-2 text-sm text-warning">
+          <p role="status" className="rounded-2xl border border-warning/30 bg-warning-soft px-3.5 py-2.5 text-sm text-warning">
             Não foi possível conferir os orçamentos estourados agora.{' '}
             <Link href="/orcamento" className="underline underline-offset-2">
               Abrir o orçamento
@@ -352,7 +352,7 @@ export function PendenciasList({
               Previsões cuja data já passou. Ainda não conferimos isso sozinhos com o que você importou: se já pagou e
               importou, a linha continua aqui.
             </p>
-            <ul className="flex flex-col divide-y divide-border border-y border-border">
+            <ul className="rounded-2xl flex flex-col divide-y divide-border border-y border-border">
               {overdueRecurring.items.map((item) => (
                 <li
                   key={item.id}

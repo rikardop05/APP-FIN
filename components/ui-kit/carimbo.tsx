@@ -2,22 +2,19 @@ import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 type CarimboProps = HTMLAttributes<HTMLSpanElement> & {
-  /** `ok`: PAGO / CONFERE (verde). `danger`: DIVERGE (vermelho de carimbo). */
+  /** `ok`: PAGO / CONFERE (verde). `danger`: DIVERGE (vermelho de perigo). */
   tone: 'ok' | 'danger';
 };
 
-/**
- * Carimbo: moldura dupla, caixa alta, levemente torto. Reservado a PAGO, confere e divergência:
- * é o único lugar do mundo onde o vermelho aparece como tinta de carimbo.
- */
+/** Veredito binário em pílula arredondada e suave. */
 export function Carimbo({ tone, className, children, ...props }: CarimboProps) {
   return (
     <span
       className={cn(
-        'inline-block -rotate-3 border-2 px-2 py-0.5 text-xs font-semibold uppercase tracking-widest outline outline-1 outline-offset-2',
+        'inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold tracking-normal shadow-sm',
         tone === 'ok'
-          ? 'border-success text-success outline-success'
-          : 'border-destructive text-destructive outline-destructive',
+          ? 'border-success/25 bg-success-soft text-success'
+          : 'border-destructive/25 bg-destructive-soft text-destructive',
         className,
       )}
       {...props}

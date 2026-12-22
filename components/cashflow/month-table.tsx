@@ -91,7 +91,7 @@ export function MonthTable({ months, composition, adjustments }: MonthTableProps
                 ? `Sem movimento em ${competenceShort(row.from)}.`
                 : `Sem movimento de ${competenceShort(row.from)} a ${competenceShort(row.to)}.`;
             return (
-              <li key={key} className="border border-dashed border-input px-3 py-2 text-sm text-muted-foreground">
+              <li key={key} className="rounded-2xl border border-dashed border-input px-3 py-2 text-sm text-muted-foreground">
                 {text}
               </li>
             );
@@ -240,7 +240,7 @@ export function MonthTable({ months, composition, adjustments }: MonthTableProps
         ) : null}
         {hasPreso ? (
           <p className="flex flex-wrap items-center gap-2">
-            <span className="inline-block h-4 w-8 border border-dashed border-input" aria-hidden="true" />
+            <span className="rounded-2xl inline-block h-4 w-8 border border-dashed border-input" aria-hidden="true" />
             <span>canhoto tracejado: mês futuro que já carrega fatura ou parcela de cartão. Sem caixa: mês futuro sem nada comprometido.</span>
           </p>
         ) : null}

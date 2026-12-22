@@ -26,7 +26,7 @@ export function SpendingByMember({ items, totalCents }: SpendingByMemberProps) {
   const maxSpent = items.reduce((max, item) => (item.spentCents > max ? item.spentCents : max), 0);
 
   return (
-    <section aria-labelledby="dashboard-by-member-heading" className="border border-border bg-card p-4 sm:p-5">
+    <section aria-labelledby="dashboard-by-member-heading" className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h2 id="dashboard-by-member-heading" className="flex items-center gap-2 text-base font-semibold text-foreground">
@@ -50,7 +50,7 @@ export function SpendingByMember({ items, totalCents }: SpendingByMemberProps) {
                 <Money value={item.spentCents} sign="never" className="whitespace-nowrap text-sm font-semibold" />
               </div>
               <div
-                className="h-2 overflow-hidden bg-secondary"
+                className="h-2 overflow-hidden rounded-full bg-secondary"
                 role="img"
                 aria-label={`${item.name}: ${Math.round(width)}% do maior gasto da lista`}
               >

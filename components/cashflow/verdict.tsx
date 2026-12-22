@@ -56,8 +56,8 @@ export function Verdict({ projection, baseProjection, overdueUnpaidCents = cents
     <section
       aria-labelledby="fluxo-verdict-heading"
       className={cn(
-        'flex flex-col gap-2 border p-3 sm:gap-3 sm:p-5',
-        first !== null ? 'border-destructive/50 bg-destructive-soft' : divergence ? 'border-warning/60 bg-warning-soft' : 'border-border bg-card',
+        'flex flex-col gap-2 rounded-3xl border border-border/70 bg-card p-3 shadow-card sm:gap-3 sm:p-5',
+        first !== null ? 'border-destructive/30 bg-destructive-soft' : divergence ? 'border-warning/40 bg-warning-soft' : 'border-border/70 bg-card',
       )}
     >
       <div className="flex items-start gap-3">

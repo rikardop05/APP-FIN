@@ -120,7 +120,7 @@ export function PwaRegister() {
       {state.reconnected ? (
         <button
           type="button"
-          className="inline-flex min-h-11 items-center border border-warning/50 bg-card px-3 text-xs font-medium hover:bg-secondary sm:min-h-8"
+          className="inline-flex min-h-11 items-center rounded-full border border-warning/30 bg-card px-4 text-xs font-semibold hover:bg-secondary sm:min-h-9"
           onClick={() => window.location.reload()}
         >
           Recarregar

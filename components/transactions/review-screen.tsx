@@ -105,8 +105,8 @@ export function ReviewScreen() {
       />
 
       {/* Falha de CARGA fica no bloco de carregamento; falha de confirmação (com grupos à vista) fica aqui. */}
-      {error && groups !== null ? <div role="alert" className="border border-destructive/50 bg-destructive-soft px-4 py-3 text-sm text-foreground">{error}</div> : null}
-      {notice ? <div role="status" className="flex items-center justify-between gap-3 border border-success/50 bg-success-soft px-4 py-3 text-sm text-foreground"><span>{notice}</span><Button variant="ghost" size="sm" onClick={() => setNotice(null)}>Fechar</Button></div> : null}
+      {error && groups !== null ? <div role="alert" className="rounded-2xl border border-destructive/30 bg-destructive-soft px-4 py-3 text-sm text-foreground">{error}</div> : null}
+      {notice ? <div role="status" className="rounded-2xl flex items-center justify-between gap-3 border border-success/50 bg-success-soft px-4 py-3 text-sm text-foreground"><span>{notice}</span><Button variant="ghost" size="sm" onClick={() => setNotice(null)}>Fechar</Button></div> : null}
 
       <LoadingBlock
         loading={groups === null && error === null}
@@ -136,7 +136,7 @@ export function ReviewScreen() {
               const busy = busyKey === group.key;
               const fieldId = `review-${group.key}`;
               return (
-                <li key={group.key} className="flex flex-col gap-3 border border-border p-4">
+                <li key={group.key} className="flex flex-col gap-3 rounded-2xl border border-border/70 p-4">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
                       <p className="truncate font-medium" title={group.sampleDescriptions.join(' · ')}>{group.sampleDescriptions.join(' · ')}</p>

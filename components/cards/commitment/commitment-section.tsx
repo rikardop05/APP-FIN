@@ -103,7 +103,7 @@ function CommitmentTable({
       <div className="hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[480px] text-left text-sm">
           <caption className="sr-only">Comprometimento futuro por competência</caption>
-          <thead className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
+          <thead className="border-b border-border text-xs tracking-normal text-muted-foreground">
             <tr>
               <th className="px-3 py-3 font-medium">Competência</th>
               <th className="px-3 py-3 text-right font-medium">Comprometimento</th>
@@ -128,7 +128,7 @@ function CommitmentTable({
 
       <div className="flex flex-col gap-2 sm:hidden">
         {valued.map((entry) => (
-          <article key={entry.competence} className="flex items-center justify-between gap-3 border border-border px-3 py-3">
+          <article key={entry.competence} className="flex items-center justify-between gap-3 rounded-2xl border border-border/70 px-3 py-3">
             <div className="min-w-0">
               <h4 className="font-medium">{competenceLabel(entry.competence)}</h4>
               <p className="text-xs text-muted-foreground">
@@ -172,7 +172,7 @@ function LimitUsage({
           const width = hasLimit ? Math.min(100, Math.max(0, usageBp / 100)) : 0;
 
           return (
-            <article key={item.cardId} className=" border border-border bg-card p-4">
+            <article key={item.cardId} className=" rounded-2xl border border-border/70 bg-card shadow-card p-4">
               <div className="flex items-start gap-3">
                 <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
@@ -189,7 +189,7 @@ function LimitUsage({
               </div>
               {hasLimit ? (
                 <div className="mt-4">
-                  <div className="h-2 overflow-hidden bg-secondary" role="img" aria-label={`Uso de limite: ${formatBasisPoints(usageBp)}`}>
+                  <div className="h-2 overflow-hidden rounded-full bg-secondary" role="img" aria-label={`Uso de limite: ${formatBasisPoints(usageBp)}`}>
                     <div className={`${BAR_X_CLASS} bg-primary`} style={barScaleStyle(width, 'x')} />
                   </div>
                 </div>
@@ -251,7 +251,7 @@ export function CommitmentSection({ cards, transactions, months, today }: Commit
       </div>
 
       {lastCommittedCompetence !== null ? (
-        <div className="border border-primary/30 bg-card p-4">
+        <div className="rounded-2xl border border-primary/30 bg-card p-4 shadow-card">
           <p className="text-sm text-muted-foreground">
             {lastCommittedCompetence === result.byCompetence.at(-1)?.competence
               ? 'Comprometimento até'
@@ -271,7 +271,7 @@ export function CommitmentSection({ cards, transactions, months, today }: Commit
         />
       )}
 
-      <div className="border border-border bg-card p-4 sm:p-5">
+      <div className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div>
             <h3 className="font-semibold">Visão mensal</h3>
@@ -282,7 +282,7 @@ export function CommitmentSection({ cards, transactions, months, today }: Commit
         <CommitmentChart entries={result.byCompetence} maxMagnitude={maxMagnitude} summary={chartSummary} />
       </div>
 
-      <div className="border border-border bg-card p-4 sm:p-5">
+      <div className="rounded-2xl border border-border/70 bg-card shadow-card p-4 sm:p-5">
         <div className="mb-3">
           <h3 className="font-semibold">Tabela por competência</h3>
           <p className="text-sm text-muted-foreground">A saída comprometida é exibida pela sua magnitude. Fatura marcada como paga não entra.</p>
