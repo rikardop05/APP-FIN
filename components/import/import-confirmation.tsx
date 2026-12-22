@@ -262,6 +262,9 @@ const NOTE: Partial<Record<ImportPreviewRow['state'], string>> = {
   informational: 'Valor R$ 0,00: nem despesa nem receita.',
 };
 
+const EXISTING_PLAN_NOTE =
+  'Parcela já prevista no plano: incluir concilia com ela; deixar de fora mantém a parcela no total da fatura.';
+
 export function ImportConfirmation({
   preview,
   sourceKind,
@@ -820,7 +823,7 @@ export function ImportConfirmation({
               const isInformational = draft.state === 'informational';
               const amount = parseAmountText(sourceKind, draft.amountText, draft.amountCents);
               const installment = parseInstallment(draft);
-              const note = NOTE[draft.state];
+              const note = draft.matchesExistingPlan ? EXISTING_PLAN_NOTE : NOTE[draft.state];
               const editorId = `linha-${draft.index}-editor`;
               return (
                 <li key={draft.index} style={{ '--i': position } as CSSProperties}>

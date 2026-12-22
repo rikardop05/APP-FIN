@@ -564,6 +564,31 @@ export async function commitImport(
     }
     if (options.failAfter === 'transactions') throw new Error('Falha de teste após os lançamentos.');
 
+    // Parcelas ja projetadas que caem na competencia desta fatura e nao foram
+    // incluidas no lote (o usuario desmarcou porque o plano ja existe) continuam
+    // sendo o valor cobrado nesta fatura. Ligar ao `statement_id` faz o total
+    // calculado da fatura incluí-las, sem duplicar: se a linha real foi incluída,
+    // ela ja reconciliou a prevista (status `reconciled`) antes deste UPDATE e
+    // fica de fora; se nao foi, a `planned` segue valendo e entra no total.
+    // Mesmo alcance: cartao + competencia da fatura, somando o que a fatura
+    // seguinte do plano ja projeta.
+    if (statementId !== null && input.sourceKind === 'credit_card' && source.creditCardId !== null) {
+      const creditCardId = source.creditCardId;
+      await tx
+        .update(transactions)
+        .set({ statementId })
+        .where(
+          and(
+            eq(transactions.householdId, householdId),
+            eq(transactions.creditCardId, creditCardId),
+            eq(transactions.competence, input.statementCompetence),
+            eq(transactions.status, 'planned'),
+            isNotNull(transactions.installmentPlanId),
+            isNull(transactions.statementId),
+          ),
+        );
+    }
+
     await tx
       .update(importBatches)
       .set({
@@ -727,13 +752,36 @@ export async function revertImport(
           ),
         )
         .limit(1);
+      // Parcela prevista anexada pelo lote (linha que o usuario deixou de fora)
+      // nao impede a fatura de sumir: ela e reaberta com statement_id nulo antes
+      // do DELETE. Qualquer outra linha real/conciliada ainda na fatura mantem o
+      // statement vivo.
       const [remainingStatementTransaction] = await tx
         .select({ id: transactions.id })
         .from(transactions)
-        .innerJoin(creditCards, eq(creditCards.id, transactions.creditCardId))
-        .where(and(eq(transactions.statementId, batch.statementId), eq(transactions.householdId, householdId), eq(creditCards.householdId, householdId)))
+        .where(
+          and(
+            eq(transactions.statementId, batch.statementId),
+            eq(transactions.householdId, householdId),
+            or(
+              ne(transactions.status, 'planned'),
+              isNull(transactions.installmentPlanId),
+            ),
+          ),
+        )
         .limit(1);
       if (statement?.source === 'import' && otherBatch === undefined && remainingStatementTransaction === undefined) {
+        await tx
+          .update(transactions)
+          .set({ statementId: null })
+          .where(
+            and(
+              eq(transactions.householdId, householdId),
+              eq(transactions.statementId, batch.statementId),
+              eq(transactions.status, 'planned'),
+              isNotNull(transactions.installmentPlanId),
+            ),
+          );
         await tx
           .update(importBatches)
           .set({ statementId: null })

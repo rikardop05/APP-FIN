@@ -81,6 +81,7 @@ describe('previewSchema espelha ImportPreview', () => {
         dedupeHash: 'f'.repeat(64),
         suggestedCategoryId: '22222222-2222-4222-8222-222222222222',
         suggestedMemberId: '33333333-3333-4333-8333-333333333333',
+        matchesExistingPlan: false,
         state: 'installment_part',
         installment: { current: 2, total: 5 },
       },
